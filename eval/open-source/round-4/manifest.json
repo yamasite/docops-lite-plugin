@@ -1,0 +1,412 @@
+{
+  "schema_version": "docops/open-source-benchmark/v1",
+  "benchmark_id": "OSB-20260924-004",
+  "task": "Create a one-page dual-audience local first-success quickstart using only pinned repository sources.",
+  "publish_target": "public",
+  "findings": [
+    "Infrastructure-as-code introductions can show a complete deployment sequence while omitting credentials, state-backend selection, and concrete prompt inputs.",
+    "Repository-local demo configurations can close an operational evidence gap while also exposing critical privilege, host-mount, port, and cleanup boundaries.",
+    "Build-only first-success tasks remain useful for complex products when the pinned source states exact prerequisites, commands, and output locations.",
+    "Embedded projects often document application commands but delegate host toolchain installation and target selection to external guides.",
+    "Strict open-source selection must reject source-available licenses and repositories that do not provide a coherent project-level license boundary."
+  ],
+  "projects": [
+    {
+      "id": "opentofu",
+      "name": "OpenTofu",
+      "category": "infrastructure-as-code",
+      "repo": "opentofu/opentofu",
+      "commit": "a16adac86a9844036f461c03699f659380c6c9ac",
+      "license": "MPL-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "[Get Started]", "claim": "The root README delegates installation and initial use to the external OpenTofu documentation."},
+        {"source": "README.md", "needle": "Nightly Builds", "claim": "The README describes nightly builds as experimental and unsuitable for production."}
+      ],
+      "missing": [
+        "The pinned repository sources contain no stable installation command or local first configuration.",
+        "Provider inputs, state behavior, apply confirmation, observable output, and cleanup commands are absent."
+      ]
+    },
+    {
+      "id": "pulumi",
+      "name": "Pulumi",
+      "category": "infrastructure-as-code",
+      "repo": "pulumi/pulumi",
+      "commit": "856296e55008a440d6226bf96d3edea2bc3e4359",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "curl -fsSL https://get.pulumi.com/ | sh", "claim": "The README provides a shell installer for the latest Pulumi release."},
+        {"source": "README.md", "needle": "pulumi new serverless-aws-typescript", "claim": "The example creates an AWS TypeScript serverless project."},
+        {"source": "README.md", "needle": "pulumi up", "claim": "The example deploys cloud resources with pulumi up."},
+        {"source": "README.md", "needle": "pulumi destroy -y", "claim": "The example includes a non-interactive resource-destruction command."}
+      ],
+      "missing": [
+        "The pinned source does not specify AWS credentials, region, Pulumi backend authentication, or all interactive project inputs.",
+        "The source does not define expected resource names or a safe recovery procedure for a partially failed deployment."
+      ]
+    },
+    {
+      "id": "ansible",
+      "name": "Ansible",
+      "category": "configuration-management",
+      "repo": "ansible/ansible",
+      "commit": "4a26940b6e5314f69d4e42bf2f20e59c160de68e",
+      "license": "GPL-3.0-or-later",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "COPYING", "snapshot": "COPYING"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "install a released version of Ansible with `pip`", "claim": "The README states that released Ansible versions can be installed with pip or a package manager."},
+        {"source": "README.md", "needle": "installation guide", "claim": "Exact installation details are delegated to external documentation."}
+      ],
+      "missing": [
+        "The pinned README provides neither an exact package command nor version and environment prerequisites.",
+        "No inventory, local playbook, execution command, expected changed state, or rollback procedure is included."
+      ]
+    },
+    {
+      "id": "nats-server",
+      "name": "NATS Server",
+      "category": "messaging",
+      "repo": "nats-io/nats-server",
+      "commit": "375492dca0ed1b2e08dde1d4814662c33a34303a",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "server can run on-premise", "claim": "The README states that the NATS server can run locally, in cloud environments, and at the edge."},
+        {"source": "README.md", "needle": "Official Documentation", "claim": "Operational documentation is delegated to the external NATS documentation site."}
+      ],
+      "missing": [
+        "The pinned repository sources contain no installation or server-start command.",
+        "A client publish-subscribe check, expected messages, persistence behavior, and shutdown procedure are absent."
+      ]
+    },
+    {
+      "id": "rabbitmq",
+      "name": "RabbitMQ Server",
+      "category": "messaging",
+      "repo": "rabbitmq/rabbitmq-server",
+      "commit": "6ab70d35513d9705a16ee2fc4a436624a864e421",
+      "license": "MPL-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "Installation guides", "claim": "The root README delegates installation to external platform guides."},
+        {"source": "README.md", "needle": "Building RabbitMQ from Source", "claim": "The source-build process is also delegated to an external guide."}
+      ],
+      "missing": [
+        "No pinned local broker startup command, required Erlang version, or port configuration is provided.",
+        "The sources do not include a publish-consume success check, credential boundary, persistence behavior, or cleanup command."
+      ]
+    },
+    {
+      "id": "kafka",
+      "name": "Apache Kafka",
+      "category": "event-streaming",
+      "repo": "apache/kafka",
+      "commit": "9011238f8cc6f56f0ac6538807c45affad401d44",
+      "license": "Apache-2.0",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "Java versions 17 and 25", "claim": "Kafka is built and tested with Java 17 and 25."},
+        {"source": "README.md", "needle": "./gradlew clean releaseTarGz", "claim": "The Gradle wrapper builds a binary release archive."},
+        {"source": "README.md", "needle": "./core/build/distributions/", "claim": "The binary release archive is written under core/build/distributions."}
+      ],
+      "guide": {
+        "goal": "Build a binary Kafka release archive from the pinned checkout. This validates the source build and does not start a broker or create a topic.",
+        "prerequisites": [
+          "Java 17 or Java 25 is installed and selected.",
+          "The Kafka repository is checked out at the benchmark commit.",
+          "Network access is available for Gradle dependency resolution."
+        ],
+        "inputs": [
+          "Working directory: the pinned Kafka repository root.",
+          "Build task: clean releaseTarGz."
+        ],
+        "steps": [
+          {
+            "action": "Build a clean binary release archive with the repository Gradle wrapper.",
+            "command": "./gradlew clean releaseTarGz",
+            "success": "Gradle exits successfully and creates a release file under core/build/distributions."
+          }
+        ],
+        "validation": "Confirm that the Gradle command succeeds and a release archive exists in core/build/distributions.",
+        "failures": [
+          "If Java is rejected, select Java 17 or Java 25 and rerun the clean build.",
+          "If dependency resolution fails, restore network access and rerun the same Gradle command."
+        ],
+        "boundaries": [
+          "The clean task removes prior generated build output before rebuilding.",
+          "Gradle downloads dependencies and writes caches outside and inside the checkout.",
+          "A retry is safe after the failed Gradle process has exited; do not run concurrent clean builds in the same checkout.",
+          "No Kafka service is started and no message data is created."
+        ],
+        "termination": "Stop after the release archive appears in core/build/distributions; do not infer broker runtime success."
+      }
+    },
+    {
+      "id": "trivy",
+      "name": "Trivy",
+      "category": "security-scanner",
+      "repo": "aquasecurity/trivy",
+      "commit": "43a9d1598396d4f01ec3e32858b46c41ea81ed32",
+      "license": "Apache-2.0",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "brew install trivy", "claim": "The README installs Trivy with Homebrew."},
+        {"source": "README.md", "needle": "trivy image python:3.4-alpine", "claim": "The README scans a concrete Python Alpine container image."},
+        {"source": "README.md", "needle": "canary builds might have critical bugs", "claim": "Canary builds are explicitly unsuitable for production."}
+      ],
+      "guide": {
+        "goal": "Install Trivy and produce a vulnerability report for the documented python:3.4-alpine image. This does not enforce a policy or modify the image.",
+        "prerequisites": [
+          "Homebrew is installed.",
+          "Network access is available for package installation, vulnerability databases, and the target image."
+        ],
+        "inputs": [
+          "Scan target type: image.",
+          "Image reference: python:3.4-alpine."
+        ],
+        "steps": [
+          {
+            "action": "Install the released Trivy package.",
+            "command": "brew install trivy",
+            "success": "Homebrew exits successfully and the trivy command is available."
+          },
+          {
+            "action": "Scan the documented image.",
+            "command": "trivy image python:3.4-alpine",
+            "success": "Trivy completes the scan and prints a result report for python:3.4-alpine."
+          }
+        ],
+        "validation": "The scan completes and emits the documented result report for the target image.",
+        "failures": [
+          "If trivy is not found, verify that the Homebrew binary directory is on PATH.",
+          "If database or image retrieval fails, restore network access and retry after the failed process exits."
+        ],
+        "boundaries": [
+          "Homebrew installation changes local package state.",
+          "The scan downloads or updates vulnerability data and may cache the target image metadata.",
+          "The unqualified Homebrew package and image tag are mutable and are not fixed by the repository commit.",
+          "Scanning is read-only with respect to the target image; avoid concurrent first-run database updates in the same cache."
+        ],
+        "termination": "Stop after the report is printed; do not treat this smoke scan as a policy decision."
+      }
+    },
+    {
+      "id": "falco",
+      "name": "Falco",
+      "category": "runtime-security",
+      "repo": "falcosecurity/falco",
+      "commit": "f4b11e1cee21b2ae882b90191d3692c4d86cf9b9",
+      "license": "Apache-2.0",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "docker/docker-compose/README.md", "snapshot": "docker-compose-README.md"},
+        {"path": "docker/docker-compose/docker-compose.yaml", "snapshot": "docker-compose.yaml"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "docker-compose-README.md", "needle": "docker-compose up", "claim": "The repository demo starts with docker-compose up."},
+        {"source": "docker-compose-README.md", "needle": "does not represent a production ready deployment", "claim": "The compose environment is explicitly demonstration-only."},
+        {"source": "docker-compose-README.md", "needle": "event-generator run syscall --loop", "claim": "The documented event generator triggers rules that appear in the UI."},
+        {"source": "docker-compose-README.md", "needle": "docker-compose rm", "claim": "The demo README provides a cleanup command."},
+        {"source": "docker-compose.yaml", "needle": "127.0.0.1:2802:2802", "claim": "The web UI is bound to localhost port 2802."},
+        {"source": "docker-compose.yaml", "needle": "/var/run/docker.sock:/host/var/run/docker.sock", "claim": "The Falco container mounts the host Docker socket."}
+      ],
+      "guide": {
+        "goal": "Start the repository's demonstration Falco stack, generate syscall events, and observe them in the local UI. This is not a production deployment.",
+        "prerequisites": [
+          "A Linux Docker host with Docker Compose is available.",
+          "The user has permission to start containers with the capabilities and host mounts declared by the compose file.",
+          "TCP port 2802 on localhost is available.",
+          "The Falco repository is checked out at the benchmark commit."
+        ],
+        "inputs": [
+          "Working directory: docker/docker-compose in the pinned checkout.",
+          "UI address: http://127.0.0.1:2802.",
+          "Generated event type: syscall loop."
+        ],
+        "steps": [
+          {
+            "action": "From docker/docker-compose, start the demonstration stack.",
+            "command": "docker-compose up",
+            "success": "The Falco, sidekick, web UI, and Redis services remain running."
+          },
+          {
+            "action": "Open the local Falco Sidekick UI.",
+            "success": "http://127.0.0.1:2802 loads from the localhost-only port binding."
+          },
+          {
+            "action": "From another terminal, generate events that trigger Falco rules.",
+            "command": "docker run -it --rm falcosecurity/event-generator run syscall --loop",
+            "success": "Generated rule events appear in the UI."
+          },
+          {
+            "action": "Stop the event generator and compose process, then remove demo containers.",
+            "command": "docker-compose rm",
+            "success": "Docker Compose removes the stopped demo containers."
+          }
+        ],
+        "validation": "The UI loads on localhost and displays events produced by the documented generator.",
+        "failures": [
+          "If Falco cannot start, verify Docker permissions; the pinned README notes that sudo may be required.",
+          "If the UI port is occupied, stop the conflicting local process before retrying because the pinned configuration fixes port 2802."
+        ],
+        "boundaries": [
+          "The demo is not production-ready.",
+          "The Falco container receives sys_admin, sys_resource, and sys_ptrace capabilities and mounts the host Docker socket, /proc, and /etc.",
+          "Several image tags are mutable, including falcosecurity/falco:latest.",
+          "The event generator is an intentional infinite loop; stop it before cleanup and do not run duplicate stacks in the same checkout."
+        ],
+        "termination": "Stop after events appear, terminate both foreground processes, and run the documented removal command."
+      }
+    },
+    {
+      "id": "keycloak",
+      "name": "Keycloak",
+      "category": "identity",
+      "repo": "keycloak/keycloak",
+      "commit": "36561fa21453b50d8988abf68dcf4e6b04a7653b",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "docs/building.md", "snapshot": "building.md"},
+        {"path": "LICENSE.txt", "snapshot": "LICENSE.txt"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "docker run quay.io/keycloak/keycloak start-dev", "claim": "The README starts a development-mode Keycloak container."},
+        {"source": "building.md", "needle": "./mvnw clean install -DskipTests", "claim": "The build guide provides a Maven-wrapper build without tests."}
+      ],
+      "missing": [
+        "The container command exposes no host port and supplies no bootstrap administrator credentials.",
+        "The pinned sources do not give a reachable endpoint, login success signal, or container cleanup command for the first run."
+      ]
+    },
+    {
+      "id": "zephyr",
+      "name": "Zephyr",
+      "category": "embedded-runtime",
+      "repo": "zephyrproject-rtos/zephyr",
+      "commit": "f976662aa5f498139b3b37416e096495d3bc176f",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.rst", "snapshot": "README.rst"},
+        {"path": "samples/hello_world/README.rst", "snapshot": "hello-world-README.rst"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.rst", "needle": "Getting Started Guide", "claim": "Environment setup is delegated to the external Zephyr getting-started guide."},
+        {"source": "hello-world-README.rst", "needle": "board: qemu_x86", "claim": "The sample metadata selects the qemu_x86 board."},
+        {"source": "hello-world-README.rst", "needle": "Hello World! x86", "claim": "The expected sample output is Hello World! x86."}
+      ],
+      "missing": [
+        "The sample uses a documentation directive instead of containing the concrete generated west command.",
+        "Host dependencies, workspace initialization, SDK selection, and environment activation are absent from the pinned sources."
+      ]
+    },
+    {
+      "id": "esp-idf",
+      "name": "ESP-IDF",
+      "category": "embedded-runtime",
+      "repo": "espressif/esp-idf",
+      "commit": "188e3e55bb20505b5fa9dc49ee390bf42c58b4ee",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "examples/get-started/hello_world/README.md", "snapshot": "hello-world-README.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "Run the install script", "claim": "The root README identifies platform-specific install scripts."},
+        {"source": "README.md", "needle": "idf.py build", "claim": "The quick reference provides the project build command."},
+        {"source": "README.md", "needle": "idf.py flash monitor", "claim": "The quick reference provides a combined flash-and-monitor command."},
+        {"source": "hello-world-README.md", "needle": "Starts a FreeRTOS task to print \"Hello World\"", "claim": "The repository contains a Hello World example with a stated purpose."}
+      ],
+      "missing": [
+        "Required host packages and complete toolchain setup are delegated to external getting-started guides.",
+        "The pinned sources do not choose a chip, board, serial port, or exact expected serial output."
+      ]
+    },
+    {
+      "id": "px4",
+      "name": "PX4 Autopilot",
+      "category": "robotics-simulation",
+      "repo": "PX4/PX4-Autopilot",
+      "commit": "e370d9828083f35f75e2711fb80ba9a25eab3d5d",
+      "license": "BSD-3-Clause",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "No build tools, no dependencies beyond Docker", "claim": "The documented simulation path requires Docker but no source-build toolchain."},
+        {"source": "README.md", "needle": "docker run --rm -it -p 14550:14550/udp", "claim": "The README provides a single container command that starts PX4 simulation and publishes UDP port 14550."},
+        {"source": "README.md", "needle": "Open [QGroundControl]", "claim": "The README identifies QGroundControl as the client used to interact with the simulator."}
+      ],
+      "guide": {
+        "goal": "Start the documented PX4 software-in-the-loop simulator container. This stops at simulator startup and does not install QGroundControl or control a vehicle.",
+        "prerequisites": [
+          "Docker is installed and its daemon is running.",
+          "UDP port 14550 is available.",
+          "Network access is available to retrieve the simulator image."
+        ],
+        "inputs": [
+          "Container image: px4io/px4-sitl:latest.",
+          "Host and container UDP port: 14550."
+        ],
+        "steps": [
+          {
+            "action": "Start PX4 in simulation mode in the foreground.",
+            "command": "docker run --rm -it -p 14550:14550/udp px4io/px4-sitl:latest",
+            "success": "The container remains running as the PX4 simulator and exposes UDP port 14550."
+          }
+        ],
+        "validation": "The foreground PX4 simulation process remains active without a startup error.",
+        "failures": [
+          "If Docker reports a UDP port conflict, stop the process using port 14550 before retrying.",
+          "If the image cannot be retrieved, restore registry network access and rerun the same command."
+        ],
+        "boundaries": [
+          "The latest image tag is mutable and is not fixed by the repository commit.",
+          "The command exposes UDP port 14550 to the host.",
+          "The --rm option removes the container after it stops, but downloaded image layers remain cached.",
+          "Do not start a second simulator on the same port; terminate the foreground container before retrying."
+        ],
+        "termination": "Stop after simulator startup is established, then interrupt the foreground container and confirm it is removed."
+      }
+    }
+  ]
+}

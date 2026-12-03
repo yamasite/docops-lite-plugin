@@ -1,0 +1,431 @@
+{
+  "schema_version": "docops/open-source-benchmark/v1",
+  "benchmark_id": "OSB-20260924-014",
+  "task": "Create a one-page dual-audience local first-success quickstart using only pinned repository sources.",
+  "publish_target": "public",
+  "evidence_gate": true,
+  "findings": [
+    "This breadth round samples graphics, audio, video, streaming, and publishing applications without treating project popularity as evidence completeness.",
+    "Root overviews often identify the product but delegate installation or first-use details to external documentation.",
+    "Selected repository-local install or build files were included when their conventional paths were found, but partial commands do not satisfy all ten claim-level evidence slots.",
+    "A blocked outcome preserves the evidence boundary and does not imply that the product itself is unusable."
+  ],
+  "projects": [
+    {
+      "id": "blender",
+      "name": "Blender",
+      "category": "multimedia",
+      "repo": "blender/blender",
+      "commit": "0301fc47a65e32a804be6f47187967db2e7a2717",
+      "license": "GPL-3.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "COPYING",
+          "snapshot": "COPYING"
+        },
+        {
+          "path": "doc/license/GPL-license.txt",
+          "snapshot": "doc__license__GPL-license.txt"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "Blender",
+          "claim": "The pinned repository overview identifies Blender and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "gstreamer",
+      "name": "GStreamer",
+      "category": "multimedia",
+      "repo": "GStreamer/gstreamer",
+      "commit": "83e7df9168dd73f5dcd1caa60195a9d9dce558b4",
+      "license": "LGPL-2.1",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "# GStreamer",
+          "claim": "The pinned repository overview identifies GStreamer and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "vlc",
+      "name": "VLC",
+      "category": "multimedia",
+      "repo": "videolan/vlc",
+      "commit": "8fee47c1a1bfeba1a4d103c15966eab9e27cb910",
+      "license": "GPL-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "COPYING",
+          "snapshot": "COPYING"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "# VLC media player",
+          "claim": "The pinned repository overview identifies VLC and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "imagemagick",
+      "name": "ImageMagick",
+      "category": "multimedia",
+      "repo": "ImageMagick/ImageMagick",
+      "commit": "06a45577752921a51cec27e1aa6b50be3d918b1e",
+      "license": "ImageMagick",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "# ImageMagick",
+          "claim": "The pinned repository overview identifies ImageMagick and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "handbrake",
+      "name": "HandBrake",
+      "category": "multimedia",
+      "repo": "HandBrake/HandBrake",
+      "commit": "1255087b65b21fc5c76f33c9fdd4838222ea70ac",
+      "license": "GPL-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.markdown",
+          "snapshot": "README.markdown"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        },
+        {
+          "path": "COPYING",
+          "snapshot": "COPYING"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.markdown",
+          "needle": "HandBrake is an open-source video transcoder available for Linux, Mac, and Windows, licensed under the [GNU General Public License (GPL) Version 2](LICENSE).",
+          "claim": "The pinned repository overview identifies HandBrake and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "libvips",
+      "name": "libvips",
+      "category": "multimedia",
+      "repo": "libvips/libvips",
+      "commit": "2f397a4a31f7f11986eecbd2b7c5afc248892b2f",
+      "license": "LGPL-2.1",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "# libvips: an image processing library",
+          "claim": "The pinned repository overview identifies libvips and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "openshot",
+      "name": "OpenShot",
+      "category": "multimedia",
+      "repo": "OpenShot/openshot-qt",
+      "commit": "9004af74b02c67e507190e9950b5fc690fb0a900",
+      "license": "GPL-3.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "COPYING",
+          "snapshot": "COPYING"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "# OpenShot Video Editor",
+          "claim": "The pinned repository overview identifies OpenShot and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "kdenlive",
+      "name": "Kdenlive",
+      "category": "multimedia",
+      "repo": "KDE/kdenlive",
+      "commit": "02e63ef5ac1e91647eb053cbe36984ae66a629f5",
+      "license": "GPL-3.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "COPYING",
+          "snapshot": "COPYING"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "# Kdenlive",
+          "claim": "The pinned repository overview identifies Kdenlive and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "audacity",
+      "name": "Audacity",
+      "category": "multimedia",
+      "repo": "audacity/audacity",
+      "commit": "c92166472c309207f3fb64680a53ca881c42989c",
+      "license": "GPL-3.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE.txt",
+          "snapshot": "LICENSE.txt"
+        },
+        {
+          "path": "INSTALL",
+          "snapshot": "INSTALL"
+        },
+        {
+          "path": "BUILDING.md",
+          "snapshot": "BUILDING.md"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "# Audacity",
+          "claim": "The pinned repository overview identifies Audacity and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "obs-studio",
+      "name": "OBS Studio",
+      "category": "multimedia",
+      "repo": "obsproject/obs-studio",
+      "commit": "bdf6dbe17cee9a1371add901e20359d9f0757159",
+      "license": "GPL-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.rst",
+          "snapshot": "README.rst"
+        },
+        {
+          "path": "COPYING",
+          "snapshot": "COPYING"
+        },
+        {
+          "path": "INSTALL",
+          "snapshot": "INSTALL"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.rst",
+          "needle": "OBS Studio <https://obsproject.com>",
+          "claim": "The pinned repository overview identifies OBS Studio and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "krita",
+      "name": "Krita",
+      "category": "multimedia",
+      "repo": "KDE/krita",
+      "commit": "188d77827ab399bd5ae7d355bf0c9e2645a2674b",
+      "license": "GPL-3.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "COPYING",
+          "snapshot": "COPYING"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "If you are reading this on GitHub, be aware that this is just a mirror. Our real code repository is provided by KDE: https://invent.kde.org/graphics/krita.git",
+          "claim": "The pinned repository overview identifies Krita and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "scribus",
+      "name": "Scribus",
+      "category": "multimedia",
+      "repo": "scribusproject/scribus",
+      "commit": "9ec0ddcf8eec38e0b2ba993d5115ac485ce5e3ec",
+      "license": "GPL-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "COPYING",
+          "snapshot": "COPYING"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "Scribus - Open Source Desktop Publishing",
+          "claim": "The pinned repository overview identifies Scribus and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    }
+  ]
+}

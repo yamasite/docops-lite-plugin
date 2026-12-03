@@ -1,0 +1,52 @@
+{
+  "schema_version": "docops/evidence-map/v1",
+  "document": "drafts/document.md",
+  "audience": "dual",
+  "claims": [],
+  "requirements": {
+    "task": {
+      "status": "missing",
+      "next_action": "Identify a source for the user task and scope."
+    },
+    "prerequisites": {
+      "status": "missing",
+      "next_action": "Identify sources for permissions, environment, and versions."
+    },
+    "inputs": {
+      "status": "missing",
+      "next_action": "Identify sources for required inputs and constraints."
+    },
+    "steps": {
+      "status": "missing",
+      "next_action": "Identify sources for the ordered procedure."
+    },
+    "success": {
+      "status": "missing",
+      "next_action": "Identify a source for observable success signals."
+    },
+    "recovery": {
+      "status": "missing",
+      "next_action": "Identify sources for likely failures and recovery."
+    },
+    "side_effects": {
+      "status": "missing",
+      "next_action": "Identify sources for state changes and safety boundaries."
+    },
+    "idempotency": {
+      "status": "missing",
+      "next_action": "Identify whether repeated execution is safe."
+    },
+    "retry": {
+      "status": "missing",
+      "next_action": "Identify when and how execution may be retried."
+    },
+    "termination": {
+      "status": "missing",
+      "next_action": "Identify the exact stopping condition."
+    }
+  },
+  "execution": {
+    "status": "not_run",
+    "reason": "No product execution has been authorized or performed."
+  }
+}

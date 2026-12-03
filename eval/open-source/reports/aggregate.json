@@ -1,0 +1,199 @@
+{
+  "schema_version": "docops/open-source-aggregate/v1",
+  "benchmark_id": "OSB-20260924-001",
+  "generated_at": "2026-09-24T06:24:16Z",
+  "scope": {
+    "projects": 12,
+    "categories": 3,
+    "condition": "full_plugin_only",
+    "product_execution": "not_run",
+    "blind_human_review": "not_run"
+  },
+  "outcomes": {
+    "evidence_blocked": 5,
+    "release_ready": 7
+  },
+  "by_category": {
+    "api-cloud-service": {
+      "evidence_blocked": 2,
+      "release_ready": 2
+    },
+    "runtime-library": {
+      "evidence_blocked": 3,
+      "release_ready": 1
+    },
+    "cloud-product-analog": {
+      "release_ready": 4
+    }
+  },
+  "common_rubric_failures": {
+    "UF_H_TERMS": 12,
+    "UF_A_INPUT": 12,
+    "UF_PRECONDITION": 5,
+    "UF_SEQUENCE": 5,
+    "UF_SUCCESS": 5,
+    "UF_RECOVERY": 5,
+    "UF_CONSISTENCY": 5,
+    "UF_H_FLOW": 5,
+    "UF_A_BRANCH": 5,
+    "UF_A_EXTRACT": 5
+  },
+  "projects": [
+    {
+      "id": "supabase",
+      "name": "Supabase",
+      "category": "api-cloud-service",
+      "commit": "ddd6711b0da9fdb046ab45ebda58e31cdab70aad",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "appwrite",
+      "name": "Appwrite",
+      "category": "api-cloud-service",
+      "commit": "62e9fdfdca1d688181036830e8cbf6ede235b707",
+      "outcome": "release_ready",
+      "rubric_passed": 14,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "hasura",
+      "name": "Hasura GraphQL Engine",
+      "category": "api-cloud-service",
+      "commit": "94915fe51d6d21bd7f6d4452dc16221bef8cfefd",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "pocketbase",
+      "name": "PocketBase",
+      "category": "api-cloud-service",
+      "commit": "5cec579da984436a258602a46a96302fbd31f77c",
+      "outcome": "release_ready",
+      "rubric_passed": 14,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "threejs",
+      "name": "Three.js",
+      "category": "runtime-library",
+      "commit": "1c4264a6392a5625bad4b0ad0559cfa24b73b2eb",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "babylonjs",
+      "name": "Babylon.js",
+      "category": "runtime-library",
+      "commit": "736e3a21d18a2ab2f60de7295f4ade4f5fac21e5",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "react-native",
+      "name": "React Native",
+      "category": "runtime-library",
+      "commit": "b71d466561f128272ab707e6a13b02ab76497abe",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg",
+      "category": "runtime-library",
+      "commit": "59913ff57073c536e3171aa147fd15af2bbbc978",
+      "outcome": "release_ready",
+      "rubric_passed": 14,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "livekit",
+      "name": "LiveKit",
+      "category": "cloud-product-analog",
+      "commit": "6b2e3ece698e84d8dde915bd85d298bb0e245c27",
+      "outcome": "release_ready",
+      "rubric_passed": 14,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "apisix",
+      "name": "Apache APISIX",
+      "category": "cloud-product-analog",
+      "commit": "271e799696370769ef3ab876f89f21951414dc3b",
+      "outcome": "release_ready",
+      "rubric_passed": 14,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "opensearch",
+      "name": "OpenSearch",
+      "category": "cloud-product-analog",
+      "commit": "5ab501b5c99787a3df516e1e9657d4a8b3a4935a",
+      "outcome": "release_ready",
+      "rubric_passed": 14,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "minio",
+      "name": "MinIO",
+      "category": "cloud-product-analog",
+      "commit": "7aac2a2c5b7c882e68c1ce017d8256be2feea27f",
+      "outcome": "release_ready",
+      "rubric_passed": 14,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    }
+  ]
+}

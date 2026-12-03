@@ -1,0 +1,8 @@
+/tmp/
+.DS_Store
+*.pyc
+__pycache__/
+temp_data/
+node_modules/
+eval/.gold/
+.skillignore

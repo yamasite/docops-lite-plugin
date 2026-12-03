@@ -1,0 +1,221 @@
+{
+  "schema_version": "docops/open-source-benchmark/v1",
+  "benchmark_id": "OSB-20260924-007",
+  "task": "Create a one-page dual-audience local first-success quickstart using only pinned repository sources.",
+  "publish_target": "public",
+  "evidence_gate": true,
+  "findings": [
+    "Popular web frameworks commonly delegate their user quickstart to separately deployed documentation sites.",
+    "A scaffold command alone does not establish required runtime versions, non-interactive inputs, an observable success signal, or safe retry behavior.",
+    "Repository contributor instructions can form a complete local first-success path when they include dependency installation, a server command, and a concrete local URL.",
+    "Framework popularity is not a reliable proxy for repository-local evidence completeness."
+  ],
+  "projects": [
+    {
+      "id": "react",
+      "name": "React",
+      "category": "web-framework",
+      "repo": "facebook/react",
+      "commit": "d083ec1da1e5252abd3ddfdde6dfbc09701a2c51",
+      "license": "MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [{"path": "README.md", "snapshot": "README.md"}, {"path": "LICENSE", "snapshot": "LICENSE"}],
+      "supported": [
+        {"source": "README.md", "needle": "React is a JavaScript library for building user interfaces.", "claim": "React builds JavaScript user interfaces.", "slots": ["task"]},
+        {"source": "README.md", "needle": "This example will render \"Hello Taylor\"", "claim": "The README gives a component and its expected rendered text.", "slots": ["inputs", "success"]},
+        {"source": "README.md", "needle": "Use [Quick Start]", "claim": "The runnable quickstart is delegated to the React website.", "slots": ["recovery"]}
+      ],
+      "missing": ["Repository-local installation and execution commands are absent.", "Side effects, idempotency, retry, and a local termination procedure are not supported."]
+    },
+    {
+      "id": "vue",
+      "name": "Vue",
+      "category": "web-framework",
+      "repo": "vuejs/core",
+      "commit": "4ab865a848a1da3d10fb674f857e5fff13094644",
+      "license": "MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [{"path": "README.md", "snapshot": "README.md"}, {"path": "LICENSE", "snapshot": "LICENSE"}],
+      "supported": [
+        {"source": "README.md", "needle": "# vuejs/core", "claim": "The repository contains Vue core.", "slots": ["task"]},
+        {"source": "README.md", "needle": "Please follow the documentation at", "claim": "Getting-started instructions are delegated to vuejs.org.", "slots": ["recovery"]}
+      ],
+      "missing": ["No repository-local prerequisites, inputs, commands, success signal, side-effect boundary, or termination condition are present."]
+    },
+    {
+      "id": "angular",
+      "name": "Angular",
+      "category": "web-framework",
+      "repo": "angular/angular",
+      "commit": "28ad39af2495086d69aff796f0dc4f2b49c787eb",
+      "license": "MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [{"path": "README.md", "snapshot": "README.md"}, {"path": "LICENSE", "snapshot": "LICENSE"}],
+      "supported": [
+        {"source": "README.md", "needle": "development platform for building mobile and desktop web applications", "claim": "Angular is a web application development platform.", "slots": ["task"]},
+        {"source": "README.md", "needle": "Install [Node.js]", "claim": "Node.js and npm are prerequisites, but no supported versions are given.", "slots": ["prerequisites"]},
+        {"source": "README.md", "needle": "npm install -g @angular/cli", "claim": "The CLI is installed globally.", "slots": ["steps", "side_effects"]},
+        {"source": "README.md", "needle": "ng new [PROJECT NAME]", "claim": "The workspace name is an explicit input to project creation.", "slots": ["inputs", "steps", "idempotency"]},
+        {"source": "README.md", "needle": "ng serve", "claim": "The generated application is started with ng serve.", "slots": ["steps"]}
+      ],
+      "missing": ["The pinned README does not provide supported Node.js versions or a concrete observable URL/output.", "Failure recovery, retry boundary, and termination behavior are absent."]
+    },
+    {
+      "id": "svelte",
+      "name": "Svelte",
+      "category": "web-framework",
+      "repo": "sveltejs/svelte",
+      "commit": "58297c5a73e6a06687c3892efbfc807eec3f23af",
+      "license": "MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [{"path": "README.md", "snapshot": "README.md"}, {"path": "LICENSE.md", "snapshot": "LICENSE.md"}],
+      "supported": [
+        {"source": "README.md", "needle": "Svelte is a new way to build web applications.", "claim": "Svelte compiles declarative components for web applications.", "slots": ["task"]},
+        {"source": "README.md", "needle": "Learn more at the [Svelte website]", "claim": "Usage instructions are delegated to the Svelte website.", "slots": ["recovery"]}
+      ],
+      "missing": ["No repository-local user installation, project creation, execution, success, retry, or termination procedure is present."]
+    },
+    {
+      "id": "nextjs",
+      "name": "Next.js",
+      "category": "web-framework",
+      "repo": "vercel/next.js",
+      "commit": "76117ccd71fdfaf4d5377b7ed08d238de845321b",
+      "license": "MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [{"path": "packages/next/README.md", "snapshot": "README.md"}, {"path": "license.md", "snapshot": "license.md"}],
+      "supported": [
+        {"source": "README.md", "needle": "Next.js enables you to create full-stack web applications", "claim": "Next.js creates full-stack React applications.", "slots": ["task"]},
+        {"source": "README.md", "needle": "Visit our [Learn Next.js]", "claim": "Getting-started instructions are delegated to nextjs.org.", "slots": ["recovery"]}
+      ],
+      "missing": ["The pinned package README contains no local prerequisites, scaffold command, run command, expected output, or retry boundary."]
+    },
+    {
+      "id": "nuxt",
+      "name": "Nuxt",
+      "category": "web-framework",
+      "repo": "nuxt/nuxt",
+      "commit": "a62e843d7c4986bb3e7505bdb5a5a612b04ae447",
+      "license": "MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [{"path": "README.md", "snapshot": "README.md"}, {"path": "LICENSE", "snapshot": "LICENSE"}],
+      "supported": [
+        {"source": "README.md", "needle": "Nuxt is a free and open-source framework", "claim": "Nuxt creates Vue full-stack applications and websites.", "slots": ["task"]},
+        {"source": "README.md", "needle": "npm create nuxt@latest <my-project>", "claim": "The scaffold command takes a project-name input and creates starter files and dependencies.", "slots": ["inputs", "steps", "side_effects", "idempotency"]},
+        {"source": "README.md", "needle": "take a look at the [Nuxt documentation]", "claim": "Further setup and use are delegated to external documentation.", "slots": ["recovery"]}
+      ],
+      "missing": ["Required Node.js and package-manager versions are absent.", "No repository-local run command, observable success signal, retry procedure, or termination condition is provided."]
+    },
+    {
+      "id": "astro",
+      "name": "Astro",
+      "category": "web-framework",
+      "repo": "withastro/astro",
+      "commit": "b0d4ab45455a5e05344ffc66ed5fb1c5d999501c",
+      "license": "MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [{"path": "README.md", "snapshot": "README.md"}, {"path": "LICENSE", "snapshot": "LICENSE"}],
+      "supported": [
+        {"source": "README.md", "needle": "website build tool for the modern web", "claim": "Astro is a website build tool.", "slots": ["task"]},
+        {"source": "README.md", "needle": "npm create astro@latest", "claim": "The recommended command starts the latest Astro project creator.", "slots": ["inputs", "steps", "side_effects"]},
+        {"source": "README.md", "needle": "Start with our [Getting Started]", "claim": "The remaining getting-started procedure is external.", "slots": ["recovery"]}
+      ],
+      "missing": ["The mutable creator's required versions and prompts are not pinned.", "No repository-local run command, success signal, idempotent retry rule, or termination condition is available."]
+    },
+    {
+      "id": "vite",
+      "name": "Vite",
+      "category": "web-framework",
+      "repo": "vitejs/vite",
+      "commit": "63567c73ac132e6384fef384e6b9f7e8d5a37fff",
+      "license": "MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [{"path": "README.md", "snapshot": "README.md"}, {"path": "LICENSE", "snapshot": "LICENSE"}],
+      "supported": [
+        {"source": "README.md", "needle": "Vite (French word for \"quick\"", "claim": "Vite is a build tool for modern web projects.", "slots": ["task"]},
+        {"source": "README.md", "needle": "A dev server that provides", "claim": "Vite includes a development server.", "slots": ["success"]},
+        {"source": "README.md", "needle": "[Read the Docs to Learn More]", "claim": "Usage instructions are delegated to vite.dev.", "slots": ["recovery"]}
+      ],
+      "missing": ["The root README has no project creation or server command.", "Prerequisites, inputs, side effects, retry behavior, and a concrete success URL are absent."]
+    },
+    {
+      "id": "react-router",
+      "name": "React Router",
+      "category": "web-framework",
+      "repo": "remix-run/react-router",
+      "commit": "2d9827bc09bc562647553f8abf026823e3bfd9dd",
+      "license": "MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [{"path": "README.md", "snapshot": "README.md"}, {"path": "LICENSE.md", "snapshot": "LICENSE.md"}],
+      "supported": [
+        {"source": "README.md", "needle": "multi-strategy router for React", "claim": "React Router can be used as a framework or library.", "slots": ["task", "inputs"]},
+        {"source": "README.md", "needle": "Getting Started - Framework", "claim": "Framework installation is delegated to reactrouter.com.", "slots": ["recovery"]}
+      ],
+      "missing": ["No repository-local prerequisites, installation, execution, validation, side-effect, retry, or termination instructions are present."]
+    },
+    {
+      "id": "qwik",
+      "name": "Qwik",
+      "category": "web-framework",
+      "repo": "QwikDev/qwik",
+      "commit": "fa8b7dfa92a910539bd94a05086d63b1e19415d5",
+      "license": "MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [{"path": "README.md", "snapshot": "README.md"}, {"path": "LICENSE", "snapshot": "LICENSE"}],
+      "supported": [
+        {"source": "README.md", "needle": "Instant-loading web apps", "claim": "Qwik is a web application framework.", "slots": ["task"]},
+        {"source": "README.md", "needle": "npm create qwik@beta", "claim": "The README starts a beta project creator.", "slots": ["steps", "side_effects"]},
+        {"source": "README.md", "needle": "Examples", "claim": "Examples and tutorials are delegated to external sites.", "slots": ["recovery"]}
+      ],
+      "missing": ["Creator prompts, required versions, and concrete inputs are unspecified.", "The pinned source provides no run command, expected output, retry boundary, idempotency rule, or termination condition."]
+    },
+    {
+      "id": "solid",
+      "name": "Solid",
+      "category": "web-framework",
+      "repo": "solidjs/solid",
+      "commit": "b25c557754f2ced0d86490e6dbfded9b1745b663",
+      "license": "MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [{"path": "README.md", "snapshot": "README.md"}, {"path": "LICENSE", "snapshot": "LICENSE"}],
+      "supported": [
+        {"source": "README.md", "needle": "declarative JavaScript library for creating user interfaces", "claim": "Solid creates JavaScript user interfaces.", "slots": ["task"]},
+        {"source": "README.md", "needle": "npx degit solidjs/templates/js my-app", "claim": "The JavaScript quickstart creates my-app from a remote template.", "slots": ["inputs", "steps", "side_effects", "idempotency"]},
+        {"source": "README.md", "needle": "npm run dev", "claim": "The generated project starts its development command with npm run dev.", "slots": ["steps"]},
+        {"source": "README.md", "needle": "This will create a minimal, client-rendered application", "claim": "The expected artifact is a minimal client-rendered application.", "slots": ["success"]}
+      ],
+      "missing": ["Required Node.js and package-manager versions are absent.", "No concrete local URL, failure recovery, retry boundary, or termination behavior is documented."]
+    },
+    {
+      "id": "htmx",
+      "name": "HTMX",
+      "category": "web-framework",
+      "repo": "bigskysoftware/htmx",
+      "commit": "fa978b24e75fb03c137bf2cdae4fef0e711cf8a1",
+      "license": "0BSD",
+      "expected_outcome": "release_ready",
+      "sources": [{"path": "README.md", "snapshot": "README.md"}, {"path": "LICENSE", "snapshot": "LICENSE"}],
+      "supported": [
+        {"source": "README.md", "needle": "To develop htmx locally", "claim": "The task starts the repository's local HTMX development environment.", "slots": ["task"]},
+        {"source": "README.md", "needle": "install the development dependencies", "claim": "Development dependencies must be installed before serving the checkout.", "slots": ["prerequisites", "recovery"]},
+        {"source": "README.md", "needle": "npm install", "claim": "The checked-out repository is the input and npm installs its dependencies.", "slots": ["inputs", "steps", "side_effects", "idempotency", "retry"]},
+        {"source": "README.md", "needle": "npx serve", "claim": "The repository is served with npx serve.", "slots": ["steps"]},
+        {"source": "README.md", "needle": "http://0.0.0.0:3000/test/", "claim": "The concrete test-suite URL is the observable success endpoint.", "slots": ["success", "termination"]}
+      ],
+      "guide": {
+        "goal": "Install HTMX development dependencies, serve the pinned checkout, and open its browser test page.",
+        "prerequisites": ["Node.js with npm and npx is installed.", "Network access to the npm registry is available.", "TCP port 3000 is available."],
+        "inputs": ["Working directory: the root of the pinned HTMX checkout.", "Validation URL: http://0.0.0.0:3000/test/."],
+        "steps": [
+          {"action": "Install the repository development dependencies.", "command": "npm install", "success": "npm exits successfully and creates or updates the local dependency installation."},
+          {"action": "Start a web server in the repository root.", "command": "npx serve", "success": "The server remains running and exposes the repository on port 3000."},
+          {"action": "Open the documented test page.", "command": "open http://0.0.0.0:3000/test/", "success": "The HTMX test page loads in the browser."}
+        ],
+        "validation": "Confirm that http://0.0.0.0:3000/test/ loads the repository test suite.",
+        "failures": ["If npm install fails, preserve its error and correct the dependency or network issue before retrying.", "If port 3000 is unavailable, stop the conflicting process before rerunning the documented server command."],
+        "boundaries": ["npm install writes node_modules and may update package-manager metadata.", "npx may download the serve package because no fixed version is specified in the command.", "Repeated npm install reuses local dependency state; remove only this checkout's generated dependencies when a clean retry is required.", "The server is long-running and should be stopped after validation."],
+        "termination": "Stop after the test page loads, then terminate npx serve."
+      }
+    }
+  ]
+}

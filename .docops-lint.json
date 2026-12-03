@@ -1,0 +1,74 @@
+{
+  "include_extensions": [
+    ".md",
+    ".mdx"
+  ],
+  "exclude": [
+    ".git/**",
+    "**/.git/**",
+    ".pytest_cache/**",
+    "**/.pytest_cache/**",
+    "node_modules/**",
+    "**/node_modules/**",
+    "__pycache__/**",
+    "**/__pycache__/**",
+    "commands/**",
+    "skills/**",
+    "assets/docops-contract.md",
+    "assets/lint-policy.md",
+    "assets/steering-protocol.md",
+    "assets/user-facing-docs.md",
+    "assets/state-templates/**",
+    "assets/templates/**",
+    "eval/**",
+    "eval/.gold/**"
+  ],
+  "rules": {
+    "DOC001": {
+      "enabled": true,
+      "severity_by_stage": {
+        "draft": "info",
+        "review": "warn",
+        "release": "blocker"
+      }
+    },
+    "DOC002": {
+      "enabled": true,
+      "severity": "warn"
+    },
+    "DOC003": {
+      "enabled": true,
+      "severity": "info"
+    },
+    "DOC004": {
+      "enabled": true,
+      "severity": "blocker"
+    },
+    "DOC005": {
+      "enabled": true,
+      "severity": "blocker"
+    },
+    "DOC006": {
+      "enabled": true,
+      "severity_by_stage": {
+        "draft": "warn",
+        "review": "warn",
+        "release": "blocker"
+      }
+    },
+    "DOC007": {
+      "enabled": true,
+      "severity_by_stage": {
+        "draft": "info",
+        "review": "warn",
+        "release": "blocker"
+      }
+    }
+  },
+  "public_forbidden_domains": [
+    "byted.org",
+    "bytedance.net",
+    "tiktok.row.net"
+  ],
+  "custom_rules": []
+}

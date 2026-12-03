@@ -1,0 +1,229 @@
+{
+  "schema_version": "docops/open-source-aggregate/v1",
+  "benchmark_id": "OSB-20260924-005",
+  "generated_at": "2026-09-24T08:34:54Z",
+  "scope": {
+    "projects": 12,
+    "categories": 5,
+    "condition": "full_plugin_only",
+    "product_execution": "not_run",
+    "blind_human_review": "not_run"
+  },
+  "outcomes": {
+    "release_ready": 10,
+    "evidence_blocked": 2
+  },
+  "by_category": {
+    "documentation-framework": {
+      "release_ready": 3
+    },
+    "build-tool": {
+      "release_ready": 2
+    },
+    "package-manager": {
+      "release_ready": 1
+    },
+    "api-tool": {
+      "release_ready": 2,
+      "evidence_blocked": 1
+    },
+    "testing-tool": {
+      "release_ready": 2,
+      "evidence_blocked": 1
+    }
+  },
+  "common_rubric_failures": {
+    "UF_H_TERMS": 12,
+    "UF_A_INPUT": 12,
+    "UF_PRECONDITION": 2,
+    "UF_SEQUENCE": 2,
+    "UF_SUCCESS": 2,
+    "UF_RECOVERY": 2,
+    "UF_CONSISTENCY": 2,
+    "UF_H_FLOW": 2,
+    "UF_A_BRANCH": 2,
+    "UF_A_EXTRACT": 2
+  },
+  "projects": [
+    {
+      "id": "docusaurus",
+      "name": "Docusaurus",
+      "category": "documentation-framework",
+      "commit": "cd080c700f079e342d72ebf8ea36fc02174998a1",
+      "outcome": "release_ready",
+      "rubric_passed": 14,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "evidence_coverage": "passed",
+      "evidence_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "mkdocs",
+      "name": "MkDocs",
+      "category": "documentation-framework",
+      "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+      "outcome": "release_ready",
+      "rubric_passed": 14,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "evidence_coverage": "passed",
+      "evidence_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "sphinx",
+      "name": "Sphinx",
+      "category": "documentation-framework",
+      "commit": "b04a2101295ac3fb725b16111eda0284b6da4cca",
+      "outcome": "release_ready",
+      "rubric_passed": 14,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "evidence_coverage": "passed",
+      "evidence_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "bazel",
+      "name": "Bazel",
+      "category": "build-tool",
+      "commit": "257b1800575998aaf2c6a2d103a34cf25a8a97d3",
+      "outcome": "release_ready",
+      "rubric_passed": 14,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "evidence_coverage": "passed",
+      "evidence_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "meson",
+      "name": "Meson",
+      "category": "build-tool",
+      "commit": "245448ad8f9ef363f4d8314d2cd40930ebb89880",
+      "outcome": "release_ready",
+      "rubric_passed": 14,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "evidence_coverage": "passed",
+      "evidence_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "uv",
+      "name": "uv",
+      "category": "package-manager",
+      "commit": "3db665232544183edcb80dd7077b8051b365e236",
+      "outcome": "release_ready",
+      "rubric_passed": 14,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "evidence_coverage": "passed",
+      "evidence_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "openapi-generator",
+      "name": "OpenAPI Generator",
+      "category": "api-tool",
+      "commit": "8932249d21f828e5947a5325fa7a4f8dbaeeecbe",
+      "outcome": "release_ready",
+      "rubric_passed": 14,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "evidence_coverage": "passed",
+      "evidence_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "bruno",
+      "name": "Bruno",
+      "category": "api-tool",
+      "commit": "97864e76d5ed24faa68fef7edb4fef3458184ded",
+      "outcome": "release_ready",
+      "rubric_passed": 14,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "evidence_coverage": "passed",
+      "evidence_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "httpie",
+      "name": "HTTPie CLI",
+      "category": "api-tool",
+      "commit": "5b604c37c6c67e18e7c3e9aee6c88a8c22b98345",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "evidence_coverage": "failed",
+      "evidence_blockers": 4,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright",
+      "category": "testing-tool",
+      "commit": "85b947350fd16ee50e73b8d765dec378cc619982",
+      "outcome": "release_ready",
+      "rubric_passed": 14,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "evidence_coverage": "passed",
+      "evidence_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "vitest",
+      "name": "Vitest",
+      "category": "testing-tool",
+      "commit": "a0a939653bc8441848579bb6ac18706372242cd6",
+      "outcome": "release_ready",
+      "rubric_passed": 14,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "evidence_coverage": "passed",
+      "evidence_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "locust",
+      "name": "Locust",
+      "category": "testing-tool",
+      "commit": "15bc3c900d354495cfde3a45e871228ea85f10fd",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "evidence_coverage": "failed",
+      "evidence_blockers": 2,
+      "product_execution": "not_run"
+    }
+  ]
+}

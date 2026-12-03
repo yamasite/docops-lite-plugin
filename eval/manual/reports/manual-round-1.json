@@ -1,0 +1,247 @@
+{
+  "schema_version": "docops/manual-combined/v1",
+  "generated_at": "2026-09-24T09:39:49Z",
+  "scope": {
+    "rounds": 1,
+    "projects": 12,
+    "manual_chapters": 50,
+    "manual_bytes": 754130,
+    "supported_claims": 83,
+    "readme_operational_claims": 0,
+    "product_execution": "not_run",
+    "blind_human_review": "not_run"
+  },
+  "outcomes": {
+    "evidence_blocked": 12
+  },
+  "missing_slots": {
+    "retry": 10,
+    "idempotency": 8,
+    "termination": 7,
+    "recovery": 3,
+    "side_effects": 1
+  },
+  "projects": [
+    {
+      "id": "rust-book",
+      "name": "The Rust Programming Language",
+      "category": "language-manual",
+      "chapters": 4,
+      "procedural_chapters": 3,
+      "manual_bytes": 25678,
+      "claims": 7,
+      "supported_slots": 7,
+      "missing_slots": [
+        "idempotency",
+        "retry",
+        "termination"
+      ],
+      "outcome": "evidence_blocked",
+      "release_blockers": 0,
+      "evidence_blockers": 3,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "django-docs",
+      "name": "Django Documentation",
+      "category": "web-framework-manual",
+      "chapters": 4,
+      "procedural_chapters": 3,
+      "manual_bytes": 41068,
+      "claims": 6,
+      "supported_slots": 7,
+      "missing_slots": [
+        "idempotency",
+        "retry",
+        "termination"
+      ],
+      "outcome": "evidence_blocked",
+      "release_blockers": 0,
+      "evidence_blockers": 3,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "flask-docs",
+      "name": "Flask Documentation",
+      "category": "web-framework-manual",
+      "chapters": 4,
+      "procedural_chapters": 3,
+      "manual_bytes": 38722,
+      "claims": 7,
+      "supported_slots": 9,
+      "missing_slots": [
+        "retry"
+      ],
+      "outcome": "evidence_blocked",
+      "release_blockers": 0,
+      "evidence_blockers": 1,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "fastapi-docs",
+      "name": "FastAPI Documentation",
+      "category": "web-framework-manual",
+      "chapters": 4,
+      "procedural_chapters": 4,
+      "manual_bytes": 47084,
+      "claims": 6,
+      "supported_slots": 7,
+      "missing_slots": [
+        "recovery",
+        "idempotency",
+        "retry"
+      ],
+      "outcome": "evidence_blocked",
+      "release_blockers": 0,
+      "evidence_blockers": 3,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "vue-docs",
+      "name": "Vue Documentation",
+      "category": "frontend-framework-manual",
+      "chapters": 4,
+      "procedural_chapters": 3,
+      "manual_bytes": 35126,
+      "claims": 6,
+      "supported_slots": 6,
+      "missing_slots": [
+        "recovery",
+        "idempotency",
+        "retry",
+        "termination"
+      ],
+      "outcome": "evidence_blocked",
+      "release_blockers": 0,
+      "evidence_blockers": 4,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "vite-docs",
+      "name": "Vite Documentation",
+      "category": "frontend-tooling-manual",
+      "chapters": 4,
+      "procedural_chapters": 4,
+      "manual_bytes": 57750,
+      "claims": 6,
+      "supported_slots": 7,
+      "missing_slots": [
+        "idempotency",
+        "retry",
+        "termination"
+      ],
+      "outcome": "evidence_blocked",
+      "release_blockers": 0,
+      "evidence_blockers": 3,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "kubernetes-docs",
+      "name": "Kubernetes Documentation",
+      "category": "operations-manual",
+      "chapters": 5,
+      "procedural_chapters": 5,
+      "manual_bytes": 45728,
+      "claims": 8,
+      "supported_slots": 9,
+      "missing_slots": [
+        "idempotency"
+      ],
+      "outcome": "evidence_blocked",
+      "release_blockers": 0,
+      "evidence_blockers": 1,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "helm-docs",
+      "name": "Helm Documentation",
+      "category": "operations-manual",
+      "chapters": 4,
+      "procedural_chapters": 4,
+      "manual_bytes": 38408,
+      "claims": 7,
+      "supported_slots": 9,
+      "missing_slots": [
+        "retry"
+      ],
+      "outcome": "evidence_blocked",
+      "release_blockers": 0,
+      "evidence_blockers": 1,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "prometheus-docs",
+      "name": "Prometheus Documentation",
+      "category": "observability-manual",
+      "chapters": 4,
+      "procedural_chapters": 3,
+      "manual_bytes": 23046,
+      "claims": 6,
+      "supported_slots": 5,
+      "missing_slots": [
+        "recovery",
+        "side_effects",
+        "idempotency",
+        "retry",
+        "termination"
+      ],
+      "outcome": "evidence_blocked",
+      "release_blockers": 0,
+      "evidence_blockers": 5,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "godot-docs",
+      "name": "Godot Documentation",
+      "category": "game-engine-manual",
+      "chapters": 5,
+      "procedural_chapters": 4,
+      "manual_bytes": 31290,
+      "claims": 7,
+      "supported_slots": 7,
+      "missing_slots": [
+        "idempotency",
+        "retry",
+        "termination"
+      ],
+      "outcome": "evidence_blocked",
+      "release_blockers": 0,
+      "evidence_blockers": 3,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "postgresql-manual",
+      "name": "PostgreSQL Manual",
+      "category": "database-manual",
+      "chapters": 4,
+      "procedural_chapters": 4,
+      "manual_bytes": 324084,
+      "claims": 9,
+      "supported_slots": 9,
+      "missing_slots": [
+        "retry"
+      ],
+      "outcome": "evidence_blocked",
+      "release_blockers": 0,
+      "evidence_blockers": 1,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "transformers-docs",
+      "name": "Transformers Documentation",
+      "category": "machine-learning-manual",
+      "chapters": 4,
+      "procedural_chapters": 4,
+      "manual_bytes": 46146,
+      "claims": 8,
+      "supported_slots": 9,
+      "missing_slots": [
+        "termination"
+      ],
+      "outcome": "evidence_blocked",
+      "release_blockers": 0,
+      "evidence_blockers": 1,
+      "product_execution": "not_run"
+    }
+  ]
+}

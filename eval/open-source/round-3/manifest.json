@@ -1,0 +1,411 @@
+{
+  "schema_version": "docops/open-source-benchmark/v1",
+  "benchmark_id": "OSB-20260924-003",
+  "task": "Create a one-page dual-audience local first-success quickstart using only pinned repository sources.",
+  "publish_target": "public",
+  "findings": [
+    "Game-engine repositories frequently delegate first-project instructions to separately maintained websites, wikis, editors, or setup tools.",
+    "Engine source-build instructions can support a bounded first-success even when game-authoring instructions are absent, provided prerequisites, commands, and observable build outputs are explicit.",
+    "A repository being publicly readable or describing itself as open source is not sufficient for strict inclusion; Defold was excluded because its license restricts commercialization of derivative game-engine products.",
+    "Editor-driven workflows are difficult to reconstruct safely from a root README when exact UI steps and success signals are not pinned in the repository.",
+    "Mutable package selectors and generated templates remain reproducibility limits even when the repository evidence supports a runnable path."
+  ],
+  "projects": [
+    {
+      "id": "godot",
+      "name": "Godot Engine",
+      "category": "general-purpose-engine",
+      "repo": "godotengine/godot",
+      "commit": "ca871ccc9cd8e5c2ce829ec5c0fae1ac32c6269f",
+      "license": "MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE.txt", "snapshot": "LICENSE.txt"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "Binary downloads", "claim": "The README points users to official editor binaries."},
+        {"source": "README.md", "needle": "Compiling from source", "claim": "The README delegates source compilation to the online documentation."}
+      ],
+      "missing": [
+        "The pinned README contains no local first-project procedure.",
+        "The pinned sources do not provide exact editor actions, a runnable sample, or an observable first-game success signal."
+      ]
+    },
+    {
+      "id": "bevy",
+      "name": "Bevy",
+      "category": "ecs-engine",
+      "repo": "bevyengine/bevy",
+      "commit": "1940c3ec939059cf3f15384a28be5c4b03fc10e2",
+      "license": "MIT OR Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE-MIT", "snapshot": "LICENSE-MIT"},
+        {"path": "LICENSE-APACHE", "snapshot": "LICENSE-APACHE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "cargo run --example breakout", "claim": "The README provides a command for running the repository's breakout example."},
+        {"source": "README.md", "needle": "stable Rust", "claim": "The README states that default Bevy builds work with stable Rust."}
+      ],
+      "missing": [
+        "Required platform setup is delegated to an external setup guide.",
+        "The pinned README does not state an observable success signal for the breakout example or recovery steps for platform dependency failures."
+      ]
+    },
+    {
+      "id": "o3de",
+      "name": "Open 3D Engine",
+      "category": "general-purpose-engine",
+      "repo": "o3de/o3de",
+      "commit": "cf676c954d984adc5680dcea5b699af05aa3506d",
+      "license": "Apache-2.0 OR MIT",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE.txt", "snapshot": "LICENSE.txt"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "Visual Studio 2019 16.9.2 minimum", "claim": "The Windows source build requires at least Visual Studio 2019 16.9.2 and listed workloads."},
+        {"source": "README.md", "needle": "CMake 3.24.0 minimum", "claim": "The source build requires CMake 3.24.0 or newer."},
+        {"source": "README.md", "needle": "scripts\\o3de.bat register --this-engine", "claim": "The repository provides the command to register the configured engine."},
+        {"source": "README.md", "needle": "scripts\\o3de.bat create-project --project-path", "claim": "The repository provides the command to create a project."},
+        {"source": "README.md", "needle": "cmake --build <your project build path>", "claim": "The repository provides the project build command and targets."},
+        {"source": "README.md", "needle": "under `bin/profile`", "claim": "A successful build writes binaries under bin/profile."}
+      ],
+      "guide": {
+        "goal": "Configure the pinned O3DE source, create a project, and build its GameLauncher and Editor on Windows. This stops at compiled binaries and does not launch or package a game.",
+        "prerequisites": [
+          "Windows with Git LFS installed.",
+          "Visual Studio 2019 16.9.2 or newer with the pinned README's C++, CMake, and Windows SDK workloads.",
+          "CMake 3.24.0 or newer is available on PATH.",
+          "The O3DE repository is checked out at the benchmark commit."
+        ],
+        "inputs": [
+          "Engine source path: C:\\o3de.",
+          "Engine build path: C:\\o3de\\build\\windows.",
+          "Writable third-party cache: C:\\o3de-packages.",
+          "New project path and name: C:\\MyProject and MyProject."
+        ],
+        "steps": [
+          {
+            "action": "Install Git LFS hooks.",
+            "command": "git lfs install",
+            "success": "The command exits successfully and reports Git LFS initialization."
+          },
+          {
+            "action": "Configure the engine solution from the repository root.",
+            "command": "cmake -B C:\\o3de\\build\\windows -S C:\\o3de -G \"Visual Studio 16\" -DLY_3RDPARTY_PATH=C:\\o3de-packages",
+            "success": "CMake completes configuration and generates the engine solution."
+          },
+          {
+            "action": "Register this engine.",
+            "command": "scripts\\o3de.bat register --this-engine",
+            "success": "The registration command exits without an error."
+          },
+          {
+            "action": "Create the project.",
+            "command": "scripts\\o3de.bat create-project --project-path C:\\MyProject",
+            "success": "The command creates the C:\\MyProject project directory."
+          },
+          {
+            "action": "Configure the project solution.",
+            "command": "cmake -B C:\\MyProject\\build\\windows -S C:\\MyProject -G \"Visual Studio 16\"",
+            "success": "CMake generates the project solution without an error."
+          },
+          {
+            "action": "Build the GameLauncher and Editor.",
+            "command": "cmake --build C:\\MyProject\\build\\windows --target MyProject.GameLauncher Editor --config profile -- /m",
+            "success": "The build completes and binaries are present under C:\\MyProject\\build\\windows\\bin\\profile."
+          }
+        ],
+        "validation": "Confirm that the build command exits successfully and the profile binaries exist under the documented bin/profile directory.",
+        "failures": [
+          "If configuration cannot download dependencies, confirm the third-party cache path is writable and does not end with a trailing slash.",
+          "If a build target is missing, confirm the project directory is named MyProject because the target name follows the project directory name."
+        ],
+        "boundaries": [
+          "Configuration downloads third-party packages and writes build trees and cache content.",
+          "Project creation is not idempotent for an existing C:\\MyProject directory; remove or rename an incomplete test project before retrying.",
+          "The instructions target the Visual Studio 16 generator and do not authorize substituting another platform workflow.",
+          "The build can take substantial time and disk space; product execution remains outside this benchmark."
+        ],
+        "termination": "Stop after both profile targets build and their binaries are visible; do not launch the Editor or GameLauncher."
+      }
+    },
+    {
+      "id": "stride",
+      "name": "Stride",
+      "category": "general-purpose-engine",
+      "repo": "stride3d/stride",
+      "commit": "ecf781165e38fba04a01502206857cc451f8c000",
+      "license": "MIT",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE.md", "snapshot": "LICENSE.md"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "dotnet tool install -g Stride.Cli", "claim": "The README installs the Stride CLI as a global .NET tool."},
+        {"source": "README.md", "needle": "stride sdk install", "claim": "The CLI installs the latest Stride engine SDK."},
+        {"source": "README.md", "needle": "stride new fps -n MyShooter", "claim": "The CLI creates a named FPS project from a template."},
+        {"source": "README.md", "needle": "dotnet run --project MyShooter.Windows", "claim": "The generated Windows project is run with dotnet."}
+      ],
+      "guide": {
+        "goal": "Install the Stride CLI and SDK, create the documented FPS template, and run its Windows project. This does not modify the Stride engine source.",
+        "prerequisites": [
+          "A Windows environment with the .NET SDK and dotnet global-tools directory available on PATH.",
+          "Network access to the .NET package source used by dotnet and Stride.",
+          "Run from a working directory that does not already contain MyShooter."
+        ],
+        "inputs": [
+          "Template: fps.",
+          "Project name and directory: MyShooter.",
+          "Generated run target: MyShooter.Windows."
+        ],
+        "steps": [
+          {
+            "action": "Install the Stride CLI globally.",
+            "command": "dotnet tool install -g Stride.Cli",
+            "success": "The command exits with code 0 and the stride command is available."
+          },
+          {
+            "action": "Install the latest Stride engine SDK.",
+            "command": "stride sdk install",
+            "success": "The command exits without an installation error."
+          },
+          {
+            "action": "Create the FPS starter project.",
+            "command": "stride new fps -n MyShooter",
+            "success": "A MyShooter project directory is created."
+          },
+          {
+            "action": "Run the generated Windows project.",
+            "command": "cd MyShooter\ndotnet run --project MyShooter.Windows",
+            "success": "The generated project builds and starts without a startup error."
+          }
+        ],
+        "validation": "The MyShooter.Windows process starts from the generated project without a build or startup error.",
+        "failures": [
+          "If stride is not found, verify that the dotnet global-tools directory is on PATH before retrying.",
+          "If project creation reports an existing destination, use a clean working directory or remove only the incomplete MyShooter test directory."
+        ],
+        "boundaries": [
+          "The global tool installation modifies the user's .NET tool state.",
+          "The unversioned SDK install resolves the latest available engine and is not fixed by the repository commit.",
+          "Project generation writes a new MyShooter directory and may restore packages.",
+          "Do not rerun project creation into the same directory; stop the running project before retrying the run command."
+        ],
+        "termination": "Stop after the generated project starts; terminate the dotnet process after evaluation."
+      }
+    },
+    {
+      "id": "cocos-engine",
+      "name": "Cocos Engine",
+      "category": "editor-runtime-engine",
+      "repo": "cocos/cocos-engine",
+      "commit": "4bbfb6f521936e87284cf5b3e59e6b8139411d7e",
+      "license": "MIT",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE.md", "snapshot": "LICENSE.md"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "node.js v9.11.2 +", "claim": "The development prerequisites require Node.js 9.11.2 or newer."},
+        {"source": "README.md", "needle": "gulp-cli v2.3.0 +", "claim": "The development prerequisites require gulp-cli 2.3.0 or newer."},
+        {"source": "README.md", "needle": "npm install", "claim": "npm install downloads and builds engine dependencies."},
+        {"source": "README.md", "needle": "npm run build", "claim": "The engine can be built outside Cocos Creator with npm run build."},
+        {"source": "README.md", "needle": "not to be used independently", "claim": "The repository is the Cocos Creator runtime and is not designed as an independent game-authoring tool."}
+      ],
+      "guide": {
+        "goal": "Install dependencies and build the pinned Cocos Engine runtime outside Cocos Creator. This validates the engine source build only and does not create or run a game.",
+        "prerequisites": [
+          "Node.js 9.11.2 or newer is installed.",
+          "gulp-cli 2.3.0 or newer is installed.",
+          "The Cocos Engine repository is checked out at the benchmark commit."
+        ],
+        "inputs": [
+          "Working directory: the pinned Cocos Engine repository root.",
+          "Dependency and build configuration: the files committed in that checkout."
+        ],
+        "steps": [
+          {
+            "action": "Install and build the engine dependencies from the repository root.",
+            "command": "npm install",
+            "success": "npm exits with code 0 after setting up the development environment."
+          },
+          {
+            "action": "Build the engine outside the Cocos Creator editor.",
+            "command": "npm run build",
+            "success": "The build command exits with code 0."
+          }
+        ],
+        "validation": "Both npm commands exit successfully, establishing the bounded first-success of a source build.",
+        "failures": [
+          "If npm cannot resolve dependencies, verify network access and the documented minimum Node.js version before retrying.",
+          "If the build cannot find gulp, verify gulp-cli 2.3.0 or newer is available on PATH."
+        ],
+        "boundaries": [
+          "npm install writes node_modules and may update local package-manager cache state.",
+          "The build writes generated output inside the checkout.",
+          "The engine is designed for integration with Cocos Creator and is not independently exercised by this build-only guide.",
+          "Dependency installation can be retried in the same checkout, but do not run concurrent installs or builds there."
+        ],
+        "termination": "Stop after npm run build exits successfully; do not infer that an editor project or game has run."
+      }
+    },
+    {
+      "id": "gdevelop",
+      "name": "GDevelop",
+      "category": "no-code-engine",
+      "repo": "4ian/GDevelop",
+      "commit": "15dd4dafbbdc469f4443b0c0758a198f76fc8444",
+      "license": "MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE.md", "snapshot": "LICENSE.md"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "Go to [GDevelop homepage]", "claim": "The README sends game authors to the product website to download the application."},
+        {"source": "README.md", "needle": "Follow this [README](newIDE/README.md)", "claim": "Contributors are directed to a separate editor README."}
+      ],
+      "missing": [
+        "The pinned root sources contain no complete installation and first-project flow.",
+        "Exact editor actions, concrete project inputs, and an observable game success signal are absent."
+      ]
+    },
+    {
+      "id": "panda3d",
+      "name": "Panda3D",
+      "category": "python-engine",
+      "repo": "panda3d/panda3d",
+      "commit": "ec9ea0a93a7de249efea3f41b4fdf878f5e1650b",
+      "license": "BSD-3-Clause",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "pip install panda3d", "claim": "The README provides the stable package installation command."},
+        {"source": "README.md", "needle": "check the [documentation]", "claim": "Usage learning is delegated to the external Panda3D documentation."}
+      ],
+      "missing": [
+        "The pinned sources do not contain a first application or command to run one.",
+        "No concrete expected visual or console output is specified after installation."
+      ]
+    },
+    {
+      "id": "monogame",
+      "name": "MonoGame",
+      "category": "dotnet-framework",
+      "repo": "MonoGame/MonoGame",
+      "commit": "17fe1160d74dffbd519235761c5d524872aabb33",
+      "license": "MS-PL",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "REQUIREMENTS.md", "snapshot": "REQUIREMENTS.md"},
+        {"path": "LICENSE.txt", "snapshot": "LICENSE.txt"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "git clone --recurse-submodules", "claim": "The source instructions clone MonoGame with recursive submodules."},
+        {"source": "README.md", "needle": "Open the solution for your target platform", "claim": "The README requires a platform-specific solution to build the framework."}
+      ],
+      "missing": [
+        "The pinned source does not select a target platform or provide an exact build command for a first game.",
+        "The getting-started tutorial and observable first-game result are delegated to external documentation."
+      ]
+    },
+    {
+      "id": "libgdx",
+      "name": "libGDX",
+      "category": "jvm-framework",
+      "repo": "libgdx/libgdx",
+      "commit": "84c2497ac88c3f7008f86796da085c6e9ee6c2de",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "setup tool", "claim": "The README points to a setup tool that creates and downloads a project."},
+        {"source": "README.md", "needle": "Building a Simple Game", "claim": "The README links to an external simple-game tutorial."}
+      ],
+      "missing": [
+        "The pinned repository sources do not specify the setup-tool inputs or generated project command.",
+        "The first-game code and observable success signal are only linked, not pinned in the authorized sources."
+      ]
+    },
+    {
+      "id": "phaser",
+      "name": "Phaser",
+      "category": "web-engine",
+      "repo": "phaserjs/phaser",
+      "commit": "02d8931b626d9764c133cbb3fbf99966c03c757c",
+      "license": "MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE.md", "snapshot": "LICENSE.md"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "npm install phaser", "claim": "The README installs Phaser from npm."},
+        {"source": "README.md", "needle": "npm create @phaserjs/game@latest", "claim": "The README starts an interactive project scaffolder."},
+        {"source": "README.md", "needle": "answer some questions", "claim": "Project creation requires unspecified interactive choices."}
+      ],
+      "missing": [
+        "The pinned source does not define the scaffolder answers, generated directory, or exact run command.",
+        "No concrete expected output is supplied for a locally generated game."
+      ]
+    },
+    {
+      "id": "playcanvas",
+      "name": "PlayCanvas Engine",
+      "category": "web-engine",
+      "repo": "playcanvas/engine",
+      "commit": "16acb555668d53418ddc0fe1a5c23501d10c67aa",
+      "license": "MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "npm install playcanvas", "claim": "The README installs the engine package from npm."},
+        {"source": "README.md", "needle": "a spinning cube", "claim": "The README provides JavaScript for a spinning-cube example."},
+        {"source": "README.md", "needle": "setting up a local development environment", "claim": "Local environment setup is delegated to external documentation."}
+      ],
+      "missing": [
+        "The pinned sources do not define the local HTML/module shell or development-server command needed to run the sample.",
+        "The README code alone does not provide a complete local invocation and recovery path."
+      ]
+    },
+    {
+      "id": "love",
+      "name": "LOVE",
+      "category": "lua-framework",
+      "repo": "love2d/love",
+      "commit": "b7daef0f7c1dc5888090f5d5b22d4eaf4ffd1d87",
+      "license": "Zlib",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "readme.md", "snapshot": "readme.md"},
+        {"path": "license.txt", "snapshot": "license.txt"}
+      ],
+      "supported": [
+        {"source": "readme.md", "needle": "love testing", "claim": "The README shows how to run the repository test suite like a LOVE project."},
+        {"source": "readme.md", "needle": "cmake -B build -S.", "claim": "The README provides out-of-tree configure and install commands for Unix-like systems."},
+        {"source": "readme.md", "needle": "We use our [wiki]", "claim": "User documentation is delegated to the external wiki."}
+      ],
+      "missing": [
+        "The pinned source does not provide installation commands for the listed native dependencies.",
+        "No minimal Lua game, exact invocation from a clean install, or observable first-game result is present."
+      ]
+    }
+  ]
+}

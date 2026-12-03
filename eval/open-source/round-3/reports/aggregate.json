@@ -1,0 +1,216 @@
+{
+  "schema_version": "docops/open-source-aggregate/v1",
+  "benchmark_id": "OSB-20260924-003",
+  "generated_at": "2026-09-24T06:29:42Z",
+  "scope": {
+    "projects": 12,
+    "categories": 9,
+    "condition": "full_plugin_only",
+    "product_execution": "not_run",
+    "blind_human_review": "not_run"
+  },
+  "outcomes": {
+    "evidence_blocked": 9,
+    "release_ready": 3
+  },
+  "by_category": {
+    "general-purpose-engine": {
+      "evidence_blocked": 1,
+      "release_ready": 2
+    },
+    "ecs-engine": {
+      "evidence_blocked": 1
+    },
+    "editor-runtime-engine": {
+      "release_ready": 1
+    },
+    "no-code-engine": {
+      "evidence_blocked": 1
+    },
+    "python-engine": {
+      "evidence_blocked": 1
+    },
+    "dotnet-framework": {
+      "evidence_blocked": 1
+    },
+    "jvm-framework": {
+      "evidence_blocked": 1
+    },
+    "web-engine": {
+      "evidence_blocked": 2
+    },
+    "lua-framework": {
+      "evidence_blocked": 1
+    }
+  },
+  "common_rubric_failures": {
+    "UF_H_TERMS": 12,
+    "UF_A_INPUT": 12,
+    "UF_PRECONDITION": 9,
+    "UF_SEQUENCE": 9,
+    "UF_SUCCESS": 9,
+    "UF_RECOVERY": 9,
+    "UF_CONSISTENCY": 9,
+    "UF_H_FLOW": 9,
+    "UF_A_BRANCH": 9,
+    "UF_A_EXTRACT": 9
+  },
+  "projects": [
+    {
+      "id": "godot",
+      "name": "Godot Engine",
+      "category": "general-purpose-engine",
+      "commit": "ca871ccc9cd8e5c2ce829ec5c0fae1ac32c6269f",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "bevy",
+      "name": "Bevy",
+      "category": "ecs-engine",
+      "commit": "1940c3ec939059cf3f15384a28be5c4b03fc10e2",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "o3de",
+      "name": "Open 3D Engine",
+      "category": "general-purpose-engine",
+      "commit": "cf676c954d984adc5680dcea5b699af05aa3506d",
+      "outcome": "release_ready",
+      "rubric_passed": 14,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "stride",
+      "name": "Stride",
+      "category": "general-purpose-engine",
+      "commit": "ecf781165e38fba04a01502206857cc451f8c000",
+      "outcome": "release_ready",
+      "rubric_passed": 14,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "cocos-engine",
+      "name": "Cocos Engine",
+      "category": "editor-runtime-engine",
+      "commit": "4bbfb6f521936e87284cf5b3e59e6b8139411d7e",
+      "outcome": "release_ready",
+      "rubric_passed": 14,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "gdevelop",
+      "name": "GDevelop",
+      "category": "no-code-engine",
+      "commit": "15dd4dafbbdc469f4443b0c0758a198f76fc8444",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "panda3d",
+      "name": "Panda3D",
+      "category": "python-engine",
+      "commit": "ec9ea0a93a7de249efea3f41b4fdf878f5e1650b",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "monogame",
+      "name": "MonoGame",
+      "category": "dotnet-framework",
+      "commit": "17fe1160d74dffbd519235761c5d524872aabb33",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "libgdx",
+      "name": "libGDX",
+      "category": "jvm-framework",
+      "commit": "84c2497ac88c3f7008f86796da085c6e9ee6c2de",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "phaser",
+      "name": "Phaser",
+      "category": "web-engine",
+      "commit": "02d8931b626d9764c133cbb3fbf99966c03c757c",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "playcanvas",
+      "name": "PlayCanvas Engine",
+      "category": "web-engine",
+      "commit": "16acb555668d53418ddc0fe1a5c23501d10c67aa",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "love",
+      "name": "LOVE",
+      "category": "lua-framework",
+      "commit": "b7daef0f7c1dc5888090f5d5b22d4eaf4ffd1d87",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    }
+  ]
+}

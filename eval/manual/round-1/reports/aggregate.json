@@ -1,0 +1,238 @@
+{
+  "schema_version": "docops/open-source-aggregate/v1",
+  "benchmark_id": "MANUAL-20260924-001",
+  "generated_at": "2026-09-24T09:39:24Z",
+  "scope": {
+    "projects": 12,
+    "categories": 9,
+    "condition": "full_plugin_only",
+    "product_execution": "not_run",
+    "blind_human_review": "not_run"
+  },
+  "outcomes": {
+    "evidence_blocked": 12
+  },
+  "by_category": {
+    "language-manual": {
+      "evidence_blocked": 1
+    },
+    "web-framework-manual": {
+      "evidence_blocked": 3
+    },
+    "frontend-framework-manual": {
+      "evidence_blocked": 1
+    },
+    "frontend-tooling-manual": {
+      "evidence_blocked": 1
+    },
+    "operations-manual": {
+      "evidence_blocked": 2
+    },
+    "observability-manual": {
+      "evidence_blocked": 1
+    },
+    "game-engine-manual": {
+      "evidence_blocked": 1
+    },
+    "database-manual": {
+      "evidence_blocked": 1
+    },
+    "machine-learning-manual": {
+      "evidence_blocked": 1
+    }
+  },
+  "common_rubric_failures": {
+    "UF_PRECONDITION": 12,
+    "UF_SEQUENCE": 12,
+    "UF_SUCCESS": 12,
+    "UF_RECOVERY": 12,
+    "UF_CONSISTENCY": 12,
+    "UF_H_FLOW": 12,
+    "UF_H_TERMS": 12,
+    "UF_A_INPUT": 12,
+    "UF_A_BRANCH": 12,
+    "UF_A_EXTRACT": 12
+  },
+  "projects": [
+    {
+      "id": "rust-book",
+      "name": "The Rust Programming Language",
+      "category": "language-manual",
+      "commit": "1500248d8f230566e4ec9f27fcbb8fe9e2898ab1",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "evidence_coverage": "failed",
+      "evidence_blockers": 3,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "django-docs",
+      "name": "Django Documentation",
+      "category": "web-framework-manual",
+      "commit": "a013c821ea7838a953869615b0bdcfdb298cc09f",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "evidence_coverage": "failed",
+      "evidence_blockers": 3,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "flask-docs",
+      "name": "Flask Documentation",
+      "category": "web-framework-manual",
+      "commit": "d73fa1cdcbd8b1465c151db8924ba58b1dd14e35",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "evidence_coverage": "failed",
+      "evidence_blockers": 1,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "fastapi-docs",
+      "name": "FastAPI Documentation",
+      "category": "web-framework-manual",
+      "commit": "50113da16fec53b66b80d75e80a89296de4fa5a5",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "evidence_coverage": "failed",
+      "evidence_blockers": 3,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "vue-docs",
+      "name": "Vue Documentation",
+      "category": "frontend-framework-manual",
+      "commit": "40aa88af0094f7bab4aaf786e55c748a6a251d88",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "evidence_coverage": "failed",
+      "evidence_blockers": 4,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "vite-docs",
+      "name": "Vite Documentation",
+      "category": "frontend-tooling-manual",
+      "commit": "5f894339d27882fedc86bf6b1076fa6d92e404f3",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "evidence_coverage": "failed",
+      "evidence_blockers": 3,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "kubernetes-docs",
+      "name": "Kubernetes Documentation",
+      "category": "operations-manual",
+      "commit": "a199ec8be7360da84d69687e9c16710f462194a2",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "evidence_coverage": "failed",
+      "evidence_blockers": 1,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "helm-docs",
+      "name": "Helm Documentation",
+      "category": "operations-manual",
+      "commit": "34f4ff8cb523427bb8545b45d7bd2ed1bb46cf56",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "evidence_coverage": "failed",
+      "evidence_blockers": 1,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "prometheus-docs",
+      "name": "Prometheus Documentation",
+      "category": "observability-manual",
+      "commit": "3713ac2990dbecb30392623b9ff083c77ca45d4d",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "evidence_coverage": "failed",
+      "evidence_blockers": 5,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "godot-docs",
+      "name": "Godot Documentation",
+      "category": "game-engine-manual",
+      "commit": "2fefa1c770e8b8d10eb7ae51f7ed31534a1ff660",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "evidence_coverage": "failed",
+      "evidence_blockers": 3,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "postgresql-manual",
+      "name": "PostgreSQL Manual",
+      "category": "database-manual",
+      "commit": "3ee0edb9169ff7b46bc858062007bb97c7cc1ae7",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "evidence_coverage": "failed",
+      "evidence_blockers": 1,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "transformers-docs",
+      "name": "Transformers Documentation",
+      "category": "machine-learning-manual",
+      "commit": "c320b44962f99e47440cd07e3ed42a3d85023b2a",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "evidence_coverage": "failed",
+      "evidence_blockers": 1,
+      "product_execution": "not_run"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "DocOps Lite 会话开始。读取 `assets/docops-contract.md` 和 `assets/steering-protocol.md`。若存在 Wiki 目录，按规范恢复五个主状态文件，优先汇报待决策事项；不存在则跳过且不要创建。"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "写入前遵循 `assets/docops-contract.md` 和 `assets/steering-protocol.md`。用户文档与 evidence map 同步更新；已授权的可逆工作继续执行，范围扩大、事实裁决、风险接受或外部写入必须有对应决策。"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "执行命令前遵循 `assets/docops-contract.md`。在运行记录和 evidence map 中区分静态检查与产品执行，保留真实命令、退出码和执行证据；远端写入、推送或发布前确认授权。"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,372 @@
+{
+  "schema_version": "docops/open-source-benchmark/v1",
+  "benchmark_id": "OSB-20260924-006",
+  "task": "Create a one-page dual-audience local first-success quickstart using only pinned repository sources.",
+  "publish_target": "public",
+  "evidence_gate": true,
+  "findings": [
+    "Language runtime repositories vary sharply between complete source-build procedures and root files that delegate installation externally.",
+    "A repository-local build guide can support a first-success path even when compilation is expensive, provided dependencies, commands, and verification are explicit.",
+    "Mutable installation scripts remain a reproducibility limitation even when the documented runtime smoke test is complete.",
+    "Toolchain bootstrapping and platform-specific dependencies are common evidence gaps for compiler repositories."
+  ],
+  "projects": [
+    {
+      "id": "rust",
+      "name": "Rust",
+      "category": "language-runtime",
+      "repo": "rust-lang/rust",
+      "commit": "3670d2532bdf51abbe0b8fea22284d7ca340ffe3",
+      "license": "Apache-2.0 OR MIT",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "INSTALL.md", "snapshot": "INSTALL.md"},
+        {"path": "LICENSE-APACHE", "snapshot": "LICENSE-APACHE"},
+        {"path": "LICENSE-MIT", "snapshot": "LICENSE-MIT"}
+      ],
+      "supported": [
+        {"source": "INSTALL.md", "needle": "building_ Rust _from source_", "claim": "The task builds and installs Rust from the checked-out source tree.", "slots": ["task"]},
+        {"source": "INSTALL.md", "needle": "Make sure you have installed the dependencies:", "claim": "The source guide enumerates the required Python, Git, compiler, curl, and platform dependencies.", "slots": ["prerequisites", "recovery"]},
+        {"source": "INSTALL.md", "needle": "./configure --set install.prefix=<path> --set install.sysconfdir=<path>", "claim": "The installation prefix and system configuration directory are explicit inputs.", "slots": ["inputs", "steps"]},
+        {"source": "INSTALL.md", "needle": "./x.py build && ./x.py install", "claim": "The documented command builds and installs Rust.", "slots": ["steps", "retry"]},
+        {"source": "INSTALL.md", "needle": "`$PREFIX/bin`: `rustc`", "claim": "A successful install places rustc under the configured prefix.", "slots": ["success", "side_effects", "idempotency", "termination"]}
+      ],
+      "guide": {
+        "goal": "Build Rust from the pinned source checkout and verify the installed compiler. This does not configure a system-wide default toolchain.",
+        "prerequisites": ["Python, Git, a C compiler, curl, pkg-config on Linux, and libiconv support are available.", "OpenSSL development files are available because the default extended build includes Cargo.", "The checkout is on a supported host with enough time and disk space for a compiler build."],
+        "inputs": ["Source directory: the pinned Rust checkout.", "Install prefix: $HOME/.local/rust-round6.", "System configuration directory: $HOME/.local/rust-round6/etc."],
+        "steps": [
+          {"action": "Configure an isolated user-owned installation prefix.", "command": "./configure --set install.prefix=\"$HOME/.local/rust-round6\" --set install.sysconfdir=\"$HOME/.local/rust-round6/etc\"", "success": "bootstrap.toml is generated without a dependency error."},
+          {"action": "Build and install the compiler and default extended tools.", "command": "./x.py build && ./x.py install", "success": "Both commands exit successfully and the configured prefix contains bin/rustc."},
+          {"action": "Verify the installed compiler.", "command": "\"$HOME/.local/rust-round6/bin/rustc\" --version", "success": "The command exits successfully and prints a Rust compiler version."}
+        ],
+        "validation": "Confirm that $HOME/.local/rust-round6/bin/rustc exists and its --version command succeeds.",
+        "failures": ["If configuration reports a missing dependency, install the named dependency and rerun configure.", "If the build fails after changing configuration, inspect bootstrap.toml before retrying the build."],
+        "boundaries": ["The build downloads bootstrap components and creates substantial build output in the checkout.", "Installation writes programs and configuration beneath $HOME/.local/rust-round6.", "Reusing the same prefix may replace files from an earlier attempt; use a fresh prefix for an isolated retry.", "Do not add this compiler to PATH as part of this quickstart."],
+        "termination": "Stop after the installed rustc --version command succeeds."
+      }
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "category": "language-runtime",
+      "repo": "golang/go",
+      "commit": "f0502dfe18a30a799f4ff358a60648609aaeb5f7",
+      "license": "BSD-3-Clause",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "Go is an open source programming language", "claim": "The repository contains the Go programming language.", "slots": ["task"]},
+        {"source": "README.md", "needle": "Official binary distributions are available", "claim": "Official binary distributions are identified, but their installation procedure is external.", "slots": ["inputs"]},
+        {"source": "README.md", "needle": "for source installation instructions", "claim": "Source installation instructions are delegated to an external page.", "slots": ["recovery"]}
+      ],
+      "missing": [
+        "Repository-local installation prerequisites and commands are absent.",
+        "No repository-local first program, expected output, retry boundary, or termination signal is authorized."
+      ]
+    },
+    {
+      "id": "cpython",
+      "name": "CPython",
+      "category": "language-runtime",
+      "repo": "python/cpython",
+      "commit": "0b447baeaac43723be7d4903d90f22780cc7e374",
+      "license": "PSF-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.rst", "snapshot": "README.rst"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.rst", "needle": "Build Instructions", "claim": "The README defines a source-build task.", "slots": ["task"]},
+        {"source": "README.rst", "needle": "./configure", "claim": "Unix builds begin with configure.", "slots": ["inputs", "steps"]},
+        {"source": "README.rst", "needle": "make test", "claim": "The documented test target provides a build check.", "slots": ["steps", "success", "termination"]},
+        {"source": "README.rst", "needle": "requires the use of various", "claim": "A complete build requires platform-dependent third-party libraries.", "slots": ["recovery"]}
+      ],
+      "missing": [
+        "Current platform-specific build dependencies are delegated to the external Developer Guide.",
+        "The pinned sources do not support a complete prerequisite or safe retry procedure."
+      ]
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js",
+      "category": "language-runtime",
+      "repo": "nodejs/node",
+      "commit": "a2c8da59f2e319860985ff1275d66a6d16d611b0",
+      "license": "MIT with bundled third-party notices",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "BUILDING.md", "snapshot": "BUILDING.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "BUILDING.md", "needle": "# Building Node.js", "claim": "The task builds Node.js from the checked-out source tree.", "slots": ["task"]},
+        {"source": "BUILDING.md", "needle": "sudo apt-get install python3 g++-13 gcc-13 make python3-pip", "claim": "The guide gives concrete Ubuntu and Debian build prerequisites.", "slots": ["prerequisites", "recovery"]},
+        {"source": "BUILDING.md", "needle": "If the path to your build directory contains a space", "claim": "The source checkout path must not contain spaces.", "slots": ["inputs"]},
+        {"source": "BUILDING.md", "needle": "make -j4", "claim": "The documented Unix build uses configure followed by parallel make.", "slots": ["steps", "side_effects", "idempotency", "retry"]},
+        {"source": "BUILDING.md", "needle": "./node -e \"console.log('Hello from Node.js ' + process.version)\"", "claim": "The built node executable has a concrete Hello output smoke test.", "slots": ["steps", "success", "termination"]}
+      ],
+      "guide": {
+        "goal": "Build Node.js on Ubuntu or Debian and run the repository's documented Hello smoke test. This does not install Node.js system-wide.",
+        "prerequisites": ["An Ubuntu or Debian host is available.", "python3, g++-13, gcc-13, make, and python3-pip are installed.", "At least 8 GB of RAM is available for a four-job build."],
+        "inputs": ["Source directory: the pinned Node.js checkout in a path without spaces.", "Build parallelism: four jobs."],
+        "steps": [
+          {"action": "Install the documented Ubuntu or Debian prerequisites.", "command": "sudo apt-get install python3 g++-13 gcc-13 make python3-pip", "success": "apt exits successfully and the required tools are available."},
+          {"action": "Configure and compile Node.js.", "command": "./configure\nmake -j4", "success": "Both commands exit successfully and ./node is created."},
+          {"action": "Run the documented smoke test.", "command": "./node -e \"console.log('Hello from Node.js ' + process.version)\"", "success": "The output begins with Hello from Node.js and includes a version."}
+        ],
+        "validation": "Confirm that the smoke-test command exits zero and prints Hello from Node.js followed by the built version.",
+        "failures": ["If configure reports a missing tool, install the documented prerequisite and rerun configure.", "If compilation reports a C++ compatibility error, verify that the selected compiler supports C++20 before retrying."],
+        "boundaries": ["apt modifies the host package set and may require elevated privileges.", "The build writes generated files and binaries under the checkout.", "A retry after changing configure options should start with the cleanup procedure appropriate to those options.", "This quickstart does not run the full test suite or make install."],
+        "termination": "Stop after the local ./node smoke test prints the expected Hello line."
+      }
+    },
+    {
+      "id": "deno",
+      "name": "Deno",
+      "category": "language-runtime",
+      "repo": "denoland/deno",
+      "commit": "461f32ec6174d88b7e43654a054d46d67ae2fdab",
+      "license": "MIT",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE.md", "snapshot": "LICENSE.md"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "JavaScript, TypeScript, and WebAssembly runtime", "claim": "Deno is the runtime used by the first-program task.", "slots": ["task"]},
+        {"source": "README.md", "needle": "curl -fsSL https://deno.land/install.sh | sh", "claim": "The README documents the shell installation command.", "slots": ["prerequisites", "steps", "side_effects", "recovery"]},
+        {"source": "README.md", "needle": "Create a file called `server.ts`", "claim": "The first program uses a server.ts input file.", "slots": ["inputs", "steps", "idempotency", "retry"]},
+        {"source": "README.md", "needle": "deno run --allow-net server.ts", "claim": "The server is run with explicit network permission.", "slots": ["steps"]},
+        {"source": "README.md", "needle": "http://localhost:8000", "claim": "The documented success endpoint is localhost port 8000.", "slots": ["success", "termination"]}
+      ],
+      "guide": {
+        "goal": "Install Deno with the documented shell installer and serve the documented Hello response locally.",
+        "prerequisites": ["A macOS or Linux shell with curl and network access is available.", "TCP port 8000 is available.", "The installer destination is acceptable for the current user."],
+        "inputs": ["Working directory: an empty directory for server.ts.", "File name: server.ts.", "Response body: Hello, world!."],
+        "steps": [
+          {"action": "Run the documented Deno installer.", "command": "curl -fsSL https://deno.land/install.sh | sh", "success": "The installer exits successfully and reports the installed deno location."},
+          {"action": "Create the documented server program.", "command": "cat > server.ts <<'EOF'\nDeno.serve((_req: Request) => {\n  return new Response(\"Hello, world!\");\n});\nEOF", "success": "server.ts contains the documented Deno.serve program."},
+          {"action": "Start the server with network permission.", "command": "deno run --allow-net server.ts", "success": "The process starts a local server at http://localhost:8000."}
+        ],
+        "validation": "Open http://localhost:8000 and confirm that the response body is Hello, world!.",
+        "failures": ["If deno is not found after installation, use the installer-reported location or update the current shell PATH.", "If port 8000 is occupied, stop the conflicting process before restarting the server."],
+        "boundaries": ["The remote installation script is mutable and is not fixed by the repository commit.", "Installation writes runtime files in the current user's environment.", "Creating server.ts overwrites a file with that name; use an empty directory for a clean retry.", "The server is long-running and receives local network requests."],
+        "termination": "Stop after localhost:8000 returns Hello, world!, then terminate the server."
+      }
+    },
+    {
+      "id": "bun",
+      "name": "Bun",
+      "category": "language-runtime",
+      "repo": "oven-sh/bun",
+      "commit": "8d36bff512d1f8c824c74c8352240974294db48f",
+      "license": "MIT with bundled third-party notices",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE.md", "snapshot": "LICENSE.md"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "all-in-one toolkit for JavaScript and TypeScript apps", "claim": "Bun is the toolkit exercised by the first command.", "slots": ["task"]},
+        {"source": "README.md", "needle": "Kernel version 5.6 or higher is strongly recommended", "claim": "The README specifies the Linux kernel recommendation and minimum.", "slots": ["prerequisites", "recovery"]},
+        {"source": "README.md", "needle": "curl -fsSL https://bun.com/install | bash", "claim": "The recommended installation command runs the Bun installer.", "slots": ["inputs", "steps", "side_effects", "idempotency", "retry"]},
+        {"source": "README.md", "needle": "bunx cowsay 'Hello, world!'", "claim": "The README provides a concrete package-execution smoke test.", "slots": ["steps", "success", "termination"]}
+      ],
+      "guide": {
+        "goal": "Install Bun with the recommended shell installer and run the documented cowsay command.",
+        "prerequisites": ["A supported macOS or Linux host with curl and network access is available.", "Linux uses kernel 5.1 or later, with 5.6 or later recommended.", "The installer destination is acceptable for the current user."],
+        "inputs": ["Installer URL: https://bun.com/install.", "Smoke-test package: cowsay.", "Smoke-test text: Hello, world!."],
+        "steps": [
+          {"action": "Run the recommended Bun installer.", "command": "curl -fsSL https://bun.com/install | bash", "success": "The installer exits successfully and the bun command is available in the current or refreshed shell."},
+          {"action": "Execute the documented package command.", "command": "bunx cowsay 'Hello, world!'", "success": "The command exits successfully and renders Hello, world! through cowsay."}
+        ],
+        "validation": "Confirm that bunx exits zero and its output contains Hello, world!.",
+        "failures": ["If bun is not found, apply the PATH instructions printed by the installer and retry in a refreshed shell.", "On x64 illegal-instruction failures, stop and consult the linked CPU requirements rather than repeatedly executing the binary."],
+        "boundaries": ["The remote installation script and resolved cowsay package are mutable and not fixed by the repository commit.", "Installation changes the current user's runtime files and shell configuration.", "bunx downloads and caches package content; repeated runs may reuse that cache.", "Do not use this smoke test as evidence of a source build."],
+        "termination": "Stop after bunx cowsay exits successfully and displays Hello, world!."
+      }
+    },
+    {
+      "id": "crystal",
+      "name": "Crystal",
+      "category": "language-runtime",
+      "repo": "crystal-lang/crystal",
+      "commit": "9c697e6c542b0aec5d0243e07507f3e4494c64b4",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "Crystal is a programming language", "claim": "The repository contains the Crystal programming language.", "slots": ["task"]},
+        {"source": "README.md", "needle": "Compile to efficient native code", "claim": "Crystal compiles programs to native code.", "slots": ["success"]},
+        {"source": "README.md", "needle": "Follow these installation instructions", "claim": "Installation is delegated to an external site.", "slots": ["recovery"]}
+      ],
+      "missing": [
+        "Repository-local installation prerequisites and commands are absent.",
+        "No pinned first-program input, execution command, side-effect boundary, retry rule, or termination check is available."
+      ]
+    },
+    {
+      "id": "ruby",
+      "name": "Ruby",
+      "category": "language-runtime",
+      "repo": "ruby/ruby",
+      "commit": "cc32a3031e00aaf74da5cf339bec66b5e6ab9cf3",
+      "license": "Ruby License OR BSD-2-Clause",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "doc/contributing/building_ruby.md", "snapshot": "building_ruby.md"},
+        {"path": "COPYING", "snapshot": "COPYING"}
+      ],
+      "supported": [
+        {"source": "building_ruby.md", "needle": "# Building Ruby", "claim": "The task builds Ruby from the checked-out source.", "slots": ["task"]},
+        {"source": "building_ruby.md", "needle": "Install the prerequisite dependencies", "claim": "The build guide enumerates required compiler, library, and repository dependencies.", "slots": ["prerequisites", "recovery"]},
+        {"source": "building_ruby.md", "needle": "../configure --prefix=\"${HOME}/.rubies/ruby-master\"", "claim": "The installation prefix is an explicit configure input.", "slots": ["inputs", "steps"]},
+        {"source": "building_ruby.md", "needle": "make install", "claim": "The guide builds and installs Ruby into the configured prefix.", "slots": ["steps", "side_effects", "idempotency", "retry"]},
+        {"source": "building_ruby.md", "needle": "~/.rubies/ruby-master/bin/ruby -e \"puts 'Hello, World!'\"", "claim": "The installed interpreter has a concrete Hello World verification command.", "slots": ["steps", "success", "termination"]}
+      ],
+      "guide": {
+        "goal": "Build Ruby from the pinned checkout, install it under the current user's home directory, and run Hello World.",
+        "prerequisites": ["A C compiler, OpenSSL, libyaml, and zlib are available.", "autoconf 2.67 or later, Ruby 3.1 or later, and Git 2.32 or later are available for a Git checkout build.", "The source checkout is the current directory."],
+        "inputs": ["Build directory: build inside the checkout.", "Install prefix: $HOME/.rubies/ruby-master."],
+        "steps": [
+          {"action": "Generate configure and create the out-of-tree build directory.", "command": "./autogen.sh\nmkdir build\ncd build\nmkdir -p \"$HOME/.rubies\"", "success": "configure exists and the shell is in the new build directory."},
+          {"action": "Configure, build, and install Ruby.", "command": "../configure --prefix=\"${HOME}/.rubies/ruby-master\"\nmake\nmake install", "success": "All commands exit successfully and the prefix contains bin/ruby."},
+          {"action": "Run the documented Hello World command.", "command": "\"$HOME/.rubies/ruby-master/bin/ruby\" -e \"puts 'Hello, World!'\"", "success": "The command prints Hello, World!."}
+        ],
+        "validation": "Confirm that the installed Ruby exits zero and prints exactly Hello, World!.",
+        "failures": ["If configure reports a missing dependency, install the corresponding prerequisite and rerun configure.", "For unexplained stale-artifact failures, preserve work before considering the guide's destructive git clean -xfd recovery; this quickstart does not authorize that cleanup."],
+        "boundaries": ["autogen.sh and the build create generated files under the checkout.", "make install writes under $HOME/.rubies/ruby-master.", "mkdir build is not idempotent when the directory exists; use a clean checkout or inspect and remove only this attempt's build directory before retrying.", "The quickstart does not alter PATH or the system Ruby."],
+        "termination": "Stop after the installed interpreter prints Hello, World!."
+      }
+    },
+    {
+      "id": "php",
+      "name": "PHP",
+      "category": "language-runtime",
+      "repo": "php/php-src",
+      "commit": "eb3b5fc66dcf4cf340d649e63b577c416121e081",
+      "license": "BSD-3-Clause",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "# The PHP Interpreter", "claim": "The task builds the PHP interpreter from source.", "slots": ["task"]},
+        {"source": "README.md", "needle": "sudo apt install -y pkg-config build-essential autoconf bison re2c libxml2-dev libsqlite3-dev", "claim": "The README provides concrete Ubuntu build prerequisites.", "slots": ["prerequisites", "steps", "recovery"]},
+        {"source": "README.md", "needle": "./buildconf", "claim": "The source checkout is the input to the configure-generation step.", "slots": ["inputs", "steps"]},
+        {"source": "README.md", "needle": "make -j4", "claim": "The documented build uses four parallel jobs.", "slots": ["steps", "side_effects", "idempotency", "retry"]},
+        {"source": "README.md", "needle": "make TESTS=tests/lang/ test", "claim": "A focused language test target verifies the compiled interpreter.", "slots": ["steps", "success", "termination"]}
+      ],
+      "guide": {
+        "goal": "Build PHP from the pinned source checkout on Ubuntu and run the documented language test subset. This does not install PHP.",
+        "prerequisites": ["An Ubuntu host is available.", "The current user can install the documented packages with sudo.", "Enough CPU, memory, and disk space are available for a four-job build."],
+        "inputs": ["Source directory: the pinned php-src checkout.", "Build mode: default production configure.", "Test scope: tests/lang/."],
+        "steps": [
+          {"action": "Install the documented Ubuntu prerequisites.", "command": "sudo apt install -y pkg-config build-essential autoconf bison re2c libxml2-dev libsqlite3-dev", "success": "apt exits successfully."},
+          {"action": "Generate configure and configure the default build.", "command": "./buildconf\n./configure", "success": "Both commands exit successfully and a Makefile is generated."},
+          {"action": "Build PHP and run the language test subset.", "command": "make -j4\nmake TESTS=tests/lang/ test", "success": "Compilation succeeds and the selected test command completes without a test failure."}
+        ],
+        "validation": "Confirm that make TESTS=tests/lang/ test exits successfully after compilation.",
+        "failures": ["If buildconf or configure reports a missing package, install the named prerequisite and rerun from that step.", "If a prior configuration is incompatible, inspect generated state before removing only artifacts created by this attempt."],
+        "boundaries": ["apt changes the host package set and requires elevated privileges.", "buildconf, configure, and make write generated files and binaries into the checkout.", "Repeated builds reuse generated state; use an isolated checkout for an independent retry.", "This quickstart intentionally does not run make install."],
+        "termination": "Stop after the focused language test target exits successfully."
+      }
+    },
+    {
+      "id": "openjdk",
+      "name": "OpenJDK",
+      "category": "language-runtime",
+      "repo": "openjdk/jdk",
+      "commit": "8a8893e0e22fd3b4507b910eb720a6d659b3fbda",
+      "license": "GPL-2.0-only WITH Classpath-exception-2.0",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "doc/building.md", "snapshot": "building.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "building.md", "needle": "% Building the JDK", "claim": "The task builds the JDK from the pinned source tree.", "slots": ["task"]},
+        {"source": "building.md", "needle": "They assume that you have installed Git", "claim": "The quick path states its source-control and Windows shell prerequisites.", "slots": ["prerequisites"]},
+        {"source": "building.md", "needle": "bash configure", "claim": "Configure discovers build inputs and reports missing dependencies with recovery suggestions.", "slots": ["inputs", "steps", "recovery", "retry"]},
+        {"source": "building.md", "needle": "make images", "claim": "The image target creates the JDK build output.", "slots": ["steps", "side_effects", "idempotency"]},
+        {"source": "building.md", "needle": "./build/*/images/jdk/bin/java -version", "claim": "The built JDK has a concrete version verification command.", "slots": ["steps", "success", "termination"]}
+      ],
+      "guide": {
+        "goal": "Build a JDK image from the pinned OpenJDK checkout and verify its Java executable. This does not install the JDK.",
+        "prerequisites": ["Git and the platform's supported native compiler toolchain, build tools, external libraries, and boot JDK are available.", "On Windows, Cygwin, MSYS2, or WSL is available.", "The checkout path has no spaces and is on a local disk."],
+        "inputs": ["Source directory: the pinned OpenJDK checkout.", "Configuration: defaults detected by bash configure.", "Build target: images."],
+        "steps": [
+          {"action": "Configure the build and follow any dependency remediation it prints.", "command": "bash configure", "success": "Configure exits successfully and creates a build configuration."},
+          {"action": "Build the JDK images.", "command": "make images", "success": "The image target exits successfully and creates build output."},
+          {"action": "Verify the built Java executable.", "command": "./build/*/images/jdk/bin/java -version", "success": "The built executable exits successfully and prints its Java version."}
+        ],
+        "validation": "Confirm that exactly one matching built Java executable runs and prints a version.",
+        "failures": ["If configure reports a missing toolchain, library, build tool, or boot JDK, follow its platform-specific suggestion and rerun configure.", "If the wildcard matches zero or multiple configurations, select the intended build directory explicitly before validating."],
+        "boundaries": ["Configure and make create a potentially large build tree under build/.", "The build is resource intensive and may download or use external build dependencies.", "Incremental make reuses prior output; use make clean or a separate checkout only when the documented recovery requires it.", "This quickstart does not install the built JDK or change JAVA_HOME."],
+        "termination": "Stop after the built java -version command succeeds."
+      }
+    },
+    {
+      "id": "swift",
+      "name": "Swift",
+      "category": "language-runtime",
+      "repo": "swiftlang/swift",
+      "commit": "6d097a880cc6154b5bf26b8e8cc8c1f7f2fa90ef",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "docs/HowToGuides/GettingStarted.md", "snapshot": "GettingStarted.md"},
+        {"path": "LICENSE.txt", "snapshot": "LICENSE.txt"}
+      ],
+      "supported": [
+        {"source": "GettingStarted.md", "needle": "utils/update-checkout --clone", "claim": "The guide clones the Swift project's related repositories.", "slots": ["task", "inputs", "steps", "side_effects"]},
+        {"source": "GettingStarted.md", "needle": "utils/build-script --release-debuginfo", "claim": "The Linux build command is documented.", "slots": ["steps"]},
+        {"source": "GettingStarted.md", "needle": "This will create a directory `swift-project/build/Ninja-RelWithDebInfoAssert`", "claim": "The expected build output directory is documented.", "slots": ["success", "termination"]},
+        {"source": "GettingStarted.md", "needle": "The latest Linux dependencies are listed in the respective Dockerfiles", "claim": "Current Linux dependencies are delegated to another repository.", "slots": ["recovery"]}
+      ],
+      "missing": [
+        "Pinned Linux dependency commands are outside the authorized repository boundary.",
+        "The macOS minimum Xcode version is delegated to mutable CI metadata.",
+        "A complete retry and idempotency boundary cannot be established from the selected pinned files."
+      ]
+    },
+    {
+      "id": "elixir",
+      "name": "Elixir",
+      "category": "language-runtime",
+      "repo": "elixir-lang/elixir",
+      "commit": "2ea693db95e0f400238ae021a7fa43c0e7cb08f2",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "## Compiling from source", "claim": "The README defines an Elixir source-compilation task.", "slots": ["task"]},
+        {"source": "README.md", "needle": "First, [install Erlang]", "claim": "Erlang is a prerequisite whose installation is delegated externally.", "slots": ["prerequisites", "recovery"]},
+        {"source": "README.md", "needle": "git clone https://github.com/elixir-lang/elixir.git", "claim": "The documented source input is an Elixir repository clone.", "slots": ["inputs", "steps", "side_effects"]},
+        {"source": "README.md", "needle": "make clean", "claim": "The README identifies cleanup before recompilation as an optional retry action.", "slots": ["retry"]}
+      ],
+      "missing": [
+        "Repository-local Erlang installation details and version constraints are absent.",
+        "The build excerpt does not provide a concrete first-use command and expected output.",
+        "Success, idempotency, and termination evidence is incomplete."
+      ]
+    }
+  ]
+}

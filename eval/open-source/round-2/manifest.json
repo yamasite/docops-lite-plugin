@@ -1,0 +1,331 @@
+{
+  "schema_version": "docops/open-source-benchmark/v1",
+  "benchmark_id": "OSB-20260924-002",
+  "task": "Create a one-page dual-audience local first-success quickstart using only pinned repository sources.",
+  "publish_target": "public",
+  "findings": [
+    "AI framework READMEs commonly show an attractive code fragment without fully specifying provider packages, credentials, concrete inputs, and expected output.",
+    "Airflow demonstrates that two files at the same commit can still conflict on the version used by their installation examples; commit pinning alone does not remove source conflicts.",
+    "Qdrant, Temporal, Grafana, and Backstage contain enough pinned operational evidence for a local first-success guide.",
+    "Lifecycle and safety facts matter: Deep Agents exposes tool-boundary risk, while Grafana and Qdrant require explicit development-only security limits.",
+    "Deterministic release lint found no blockers in the evidence-boundary notes, confirming that semantic evidence coverage requires a separate gate."
+  ],
+  "projects": [
+    {
+      "id": "langchain",
+      "name": "LangChain",
+      "category": "agent-framework",
+      "repo": "langchain-ai/langchain",
+      "commit": "7622d3dce760ac4be6d9aef4c653277e06064aea",
+      "license": "MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "uv add langchain", "claim": "The README installs LangChain with uv."},
+        {"source": "README.md", "needle": "init_chat_model", "claim": "The quickstart initializes a named chat model and invokes it."}
+      ],
+      "missing": [
+        "The pinned quickstart does not identify or install the model-provider integration package.",
+        "The pinned source does not state the required credential input or an observable expected response."
+      ]
+    },
+    {
+      "id": "langgraph",
+      "name": "LangGraph",
+      "category": "agent-framework",
+      "repo": "langchain-ai/langgraph",
+      "commit": "7daa3ab49d678a5da75edb08baa87db4a2be52c3",
+      "license": "MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "libs/langgraph/README.md", "snapshot": "langgraph-README.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "pip install -U langgraph", "claim": "The root README provides a pip installation command."},
+        {"source": "langgraph-README.md", "needle": "uv add langgraph", "claim": "The package README provides a uv installation command."}
+      ],
+      "missing": [
+        "The pinned repository READMEs contain no runnable graph example.",
+        "The pinned sources delegate the first application and success criteria to external documentation."
+      ]
+    },
+    {
+      "id": "deepagents",
+      "name": "Deep Agents",
+      "category": "agent-framework",
+      "repo": "langchain-ai/deepagents",
+      "commit": "ca5f0e5eae7ee749e81ae8e9e3bbc1762447fcc2",
+      "license": "MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "uv add deepagents", "claim": "The package is installed with uv."},
+        {"source": "README.md", "needle": "from deepagents import create_deep_agent", "claim": "The quickstart creates and invokes a Deep Agent."},
+        {"source": "README.md", "needle": "trust the LLM", "claim": "Tool and sandbox boundaries are required because the framework trusts the model."}
+      ],
+      "missing": [
+        "The quickstart references my_custom_tool without defining it.",
+        "The pinned source does not provide model credentials, their required environment variable, or a concrete expected output."
+      ]
+    },
+    {
+      "id": "llama-index",
+      "name": "LlamaIndex",
+      "category": "agent-framework",
+      "repo": "run-llama/llama_index",
+      "commit": "2232f3019f7aa581f455583262100111dff4a4d3",
+      "license": "MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "pip install llama-index-core", "claim": "The README lists a core-only installation path."},
+        {"source": "README.md", "needle": "Settings.llm = Ollama", "claim": "The README includes a local-model configuration example."},
+        {"source": "README.md", "needle": "data is stored in-memory", "claim": "Index data is in memory by default and can be persisted under ./storage."}
+      ],
+      "missing": [
+        "The example contains unresolved data-directory and question placeholders.",
+        "The pinned source does not install or start Ollama and does not define a successful response."
+      ]
+    },
+    {
+      "id": "haystack",
+      "name": "Haystack",
+      "category": "agent-framework",
+      "repo": "deepset-ai/haystack",
+      "commit": "43547276ad4fa8a4fc16181275541d78e8c64767",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "pip install haystack-ai", "claim": "The stable package is installed from PyPI."},
+        {"source": "README.md", "needle": "collects **anonymous** usage statistics", "claim": "Haystack components emit anonymous usage telemetry."}
+      ],
+      "missing": [
+        "The pinned README contains no runnable first pipeline.",
+        "The pinned source delegates success criteria and telemetry opt-out details to external documentation."
+      ]
+    },
+    {
+      "id": "qdrant",
+      "name": "Qdrant",
+      "category": "data-platform",
+      "repo": "qdrant/qdrant",
+      "commit": "6ab21cac18ebb6f4ae29102c7f8f5cc11affd5de",
+      "license": "Apache-2.0",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "docs/redoc/master/openapi.json", "snapshot": "openapi.json"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "docker run -p 6333:6333 qdrant/qdrant", "claim": "A Qdrant container can expose its local API on port 6333."},
+        {"source": "README.md", "needle": "insecure deployment without authentication", "claim": "The local container is unauthenticated and listens on all interfaces."},
+        {"source": "openapi.json", "needle": "Returns information about the running Qdrant instance", "claim": "GET / returns Qdrant server version information with HTTP 200."}
+      ],
+      "guide": {
+        "goal": "Start an isolated Qdrant container and query its local server-information endpoint. This does not create a collection or configure production security.",
+        "prerequisites": ["Docker and curl are installed.", "The Docker daemon is running.", "TCP port 6333 is available.", "The host is isolated because this setup has no authentication and listens on all interfaces."],
+        "inputs": ["Container image: qdrant/qdrant.", "Local endpoint: http://localhost:6333."],
+        "steps": [
+          {"action": "Start Qdrant in the foreground.", "command": "docker run -p 6333:6333 qdrant/qdrant", "success": "The container remains running instead of exiting with an error."},
+          {"action": "From another terminal, request server information.", "command": "curl --fail http://localhost:6333/", "success": "The server returns HTTP 200 with Qdrant version information."}
+        ],
+        "validation": "The curl command exits with code 0 and returns Qdrant server version information.",
+        "failures": ["If Docker reports a port conflict, stop the process using port 6333 before retrying.", "If curl cannot connect, confirm the container is still running and port 6333 is reachable."],
+        "boundaries": ["The container is insecure, unauthenticated, and exposed on all host interfaces.", "The untagged image reference is mutable and is not fixed by the repository commit.", "This command does not mount persistent storage; container removal may discard data.", "Starting another instance on port 6333 is not idempotent; stop the existing container first."],
+        "termination": "Stop after the version response is returned; terminate and remove the test container after evaluation."
+      }
+    },
+    {
+      "id": "clickhouse",
+      "name": "ClickHouse",
+      "category": "data-platform",
+      "repo": "ClickHouse/ClickHouse",
+      "commit": "41199c3478c1e28bfc4880c22448d6f75ead8bce",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "curl https://clickhouse.com/ | sh", "claim": "The README installs ClickHouse by piping a remote script to a shell."},
+        {"source": "README.md", "needle": "column-oriented database management system", "claim": "ClickHouse is a column-oriented analytical database."}
+      ],
+      "missing": [
+        "The pinned README does not provide server startup or query commands.",
+        "The remote installation script is not pinned by the repository commit and no expected installer result is stated."
+      ]
+    },
+    {
+      "id": "temporal",
+      "name": "Temporal",
+      "category": "workflow-orchestration",
+      "repo": "temporalio/temporal",
+      "commit": "543367eec690da3c23e536cf5dfe76928af11b2c",
+      "license": "MIT",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "brew install temporal", "claim": "Homebrew installs the Temporal CLI."},
+        {"source": "README.md", "needle": "temporal server start-dev", "claim": "The CLI starts a local development server."},
+        {"source": "README.md", "needle": "temporal operator namespace list", "claim": "The CLI can list namespaces on the running server."},
+        {"source": "README.md", "needle": "http://localhost:8233", "claim": "The local Web UI is available on port 8233."}
+      ],
+      "guide": {
+        "goal": "Start a local Temporal development server and verify it through the CLI and Web UI. This does not create or run an application Workflow.",
+        "prerequisites": ["Homebrew is installed.", "Ports used by the Temporal development server, including 8233, are available.", "Run on a local development machine."],
+        "inputs": ["Development server configuration: defaults from temporal server start-dev."],
+        "steps": [
+          {"action": "Install the Temporal CLI.", "command": "brew install temporal", "success": "The command exits with code 0 and temporal is available on PATH."},
+          {"action": "Start the local development server.", "command": "temporal server start-dev", "success": "The process remains running without a startup error."},
+          {"action": "From another terminal, list namespaces.", "command": "temporal operator namespace list", "success": "The command exits with code 0 and prints the namespace list."},
+          {"action": "Open the local Web UI.", "success": "http://localhost:8233 loads the Temporal Web UI."}
+        ],
+        "validation": "Both the namespace command and the Web UI can reach the running development server.",
+        "failures": ["If temporal is not found, rerun brew install temporal and verify the Homebrew bin directory is on PATH.", "If the CLI or UI cannot connect, confirm the start-dev process is running and port 8233 is free."],
+        "boundaries": ["The server is a local development instance, not a production deployment.", "Homebrew resolves a current package version that is not fixed by the repository commit.", "The server command is long-running and may create local state.", "Do not start a second instance on the same ports; stop the existing process before retrying."],
+        "termination": "Stop after the namespace list and Web UI are reachable; terminate the development server after evaluation."
+      }
+    },
+    {
+      "id": "airflow",
+      "name": "Apache Airflow",
+      "category": "workflow-orchestration",
+      "repo": "apache/airflow",
+      "commit": "035af46b166e64977d786fc687fc856d2d24992b",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "airflow-core/docs/start.rst", "snapshot": "start.rst"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "apache-airflow==3.3.0", "claim": "The root README uses Airflow 3.3.0 in its reproducible pip example."},
+        {"source": "start.rst", "needle": "AIRFLOW_VERSION=3.1.1", "claim": "The pinned Quick Start sets Airflow 3.1.1."},
+        {"source": "start.rst", "needle": "airflow standalone", "claim": "Standalone mode initializes the database, creates a user, and starts all components."},
+        {"source": "start.rst", "needle": "localhost:8080", "claim": "The local UI is served on port 8080."}
+      ],
+      "missing": [
+        "The two pinned sources conflict on whether the installation example should use Airflow 3.3.0 or 3.1.1.",
+        "Selecting one version would be a product-fact decision and requires human resolution."
+      ]
+    },
+    {
+      "id": "grafana",
+      "name": "Grafana",
+      "category": "observability",
+      "repo": "grafana/grafana",
+      "commit": "2cdc027a4e6826cedab39915431e871585f6175e",
+      "license": "AGPL-3.0-only",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "contribute/developer-guide.md", "snapshot": "developer-guide.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "developer-guide.md", "needle": "corepack enable", "claim": "Corepack prepares the repository Yarn version."},
+        {"source": "developer-guide.md", "needle": "yarn install --immutable", "claim": "Frontend dependencies are installed immutably."},
+        {"source": "developer-guide.md", "needle": "yarn start", "claim": "The frontend build runs continuously in one terminal."},
+        {"source": "developer-guide.md", "needle": "make run", "claim": "The backend builds and starts with make run."},
+        {"source": "developer-guide.md", "needle": "http://localhost:3000/", "claim": "The development web server is available on port 3000."}
+      ],
+      "guide": {
+        "goal": "Run the pinned Grafana source in development mode and reach its local web UI. This does not produce a production build.",
+        "prerequisites": ["Git, Go, Node.js LTS with Corepack, and GNU Make are installed.", "The Grafana repository is checked out at the benchmark commit.", "TCP port 3000 is available."],
+        "inputs": ["Repository root path.", "Default local login: username admin and password admin."],
+        "steps": [
+          {"action": "From the repository root, enable and install the repository Yarn version.", "command": "corepack enable\ncorepack install", "success": "Both commands exit with code 0."},
+          {"action": "Install frontend dependencies.", "command": "yarn install --immutable", "success": "The command exits with code 0."},
+          {"action": "Start the frontend watcher in the first terminal.", "command": "yarn start", "success": "The process remains running after building frontend assets."},
+          {"action": "Start the backend in a second terminal.", "command": "make run", "success": "The command compiles the Go source and starts the web server."},
+          {"action": "Open the local web UI and sign in.", "success": "http://localhost:3000/ loads and accepts the documented local admin credentials."}
+        ],
+        "validation": "The Grafana page loads at http://localhost:3000/ after both development processes start.",
+        "failures": ["If frontend type checking fails after an update, remove tsconfig.tsbuildinfo and retry yarn start.", "If the backend reports too many open files, follow the pinned developer guide's ulimit troubleshooting section."],
+        "boundaries": ["Dependency installation and builds write generated files and caches into the checkout.", "The documented admin credentials are development defaults and must not be exposed in production.", "Both start commands are long-running and are not idempotent on occupied ports."],
+        "termination": "Stop when the UI loads; terminate both development processes after evaluation."
+      }
+    },
+    {
+      "id": "otel-collector",
+      "name": "OpenTelemetry Collector",
+      "category": "observability",
+      "repo": "open-telemetry/opentelemetry-collector",
+      "commit": "49c0708a0704826e2abe7f5b90e1ca5fca3f0622",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "docs/README.md", "snapshot": "docs-README.md"},
+        {"path": "cmd/otelcorecol/README.md", "snapshot": "otelcorecol-README.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "docs-README.md", "needle": "configuration file is defined as YAML", "claim": "Collector configuration is YAML with receivers, processors, exporters, extensions, service, and pipelines."},
+        {"source": "otelcorecol-README.md", "needle": "TEST PURPOSES ONLY", "claim": "The in-repository otelcorecol binary is not an official distribution."},
+        {"source": "README.md", "needle": "Getting Started", "claim": "The root README delegates startup to external documentation."}
+      ],
+      "missing": [
+        "The authorized files do not provide a supported distribution installation and startup command.",
+        "The repository test binary is explicitly unsuitable as an official end-user distribution."
+      ]
+    },
+    {
+      "id": "backstage",
+      "name": "Backstage",
+      "category": "developer-platform",
+      "repo": "backstage/backstage",
+      "commit": "c4784704a55ff78db741babe8277c87fc85e4714",
+      "license": "Apache-2.0",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "docs/getting-started/index.md", "snapshot": "getting-started.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "getting-started.md", "needle": "minimum of 20 GB disk space", "claim": "The standalone demo requires at least 20 GB of disk and 6 GB of memory."},
+        {"source": "getting-started.md", "needle": "npx @backstage/create-app@latest", "claim": "The create-app package scaffolds a standalone application."},
+        {"source": "getting-started.md", "needle": "cd my-backstage-app", "claim": "The documented example app directory is my-backstage-app."},
+        {"source": "getting-started.md", "needle": "yarn start", "claim": "Yarn starts both frontend and backend processes."},
+        {"source": "getting-started.md", "needle": "http://localhost:3000", "claim": "The local UI is available on port 3000."}
+      ],
+      "guide": {
+        "goal": "Create and run a standalone Backstage demo with its in-memory SQLite database. This does not configure production deployment or organizational integrations.",
+        "prerequisites": ["At least 20 GB of free disk space and 6 GB of memory.", "A Unix-based operating system with a GNU-like build environment.", "Node.js Active LTS, Yarn, Docker, Git, and curl or wget are installed.", "Ports 3000 and 7007 are available when remote access is required."],
+        "inputs": ["Application name: my-backstage-app.", "Working directory: a directory where the new application folder may be created."],
+        "steps": [
+          {"action": "From the parent working directory, run the app creator.", "command": "npx @backstage/create-app@latest", "success": "The wizard reports Successfully created my-backstage-app."},
+          {"action": "Enter the generated application directory.", "command": "cd my-backstage-app", "success": "The current directory contains app-config.yaml and package.json."},
+          {"action": "Start the frontend and backend.", "command": "yarn start", "success": "Logs include Rspack compiled successfully and the backend reports successful initialization."},
+          {"action": "Open the local portal.", "success": "http://localhost:3000 displays the Backstage demo UI."}
+        ],
+        "validation": "The generated demo UI loads at http://localhost:3000.",
+        "failures": ["If the package installation prompt appears, enter y to continue.", "If the browser does not open automatically after compilation, navigate directly to http://localhost:3000."],
+        "boundaries": ["Creation writes a new my-backstage-app directory and installs dependencies.", "The @latest package selector is mutable and is not fixed by the repository commit.", "The generated app uses an in-memory SQLite database and demo content; it is not production-ready.", "Do not rerun creation into an existing directory; choose an unused parent directory before retrying."],
+        "termination": "Stop when the demo UI loads; terminate the yarn process after evaluation."
+      }
+    }
+  ]
+}

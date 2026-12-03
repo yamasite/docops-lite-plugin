@@ -1,0 +1,364 @@
+{
+  "schema_version": "docops/open-source-benchmark/v1",
+  "benchmark_id": "OSB-20260924-001",
+  "task": "Create a one-page dual-audience local first-success quickstart using only pinned repository sources.",
+  "publish_target": "public",
+  "findings": [
+    "Deterministic release lint can pass both complete guides and evidence-blocked notes; it is not a task-completeness oracle.",
+    "Runtime-library root READMEs were the weakest source class for a standalone first-success task. FFmpeg became release-ready because its repository also contains pinned installation and CLI reference files.",
+    "Cloud-product analogs supplied the most complete local operational paths, but remote-script execution, development credentials, licensing, and maintenance status required explicit safety boundaries.",
+    "Controlled inference prevented five superficially plausible but unsupported quickstarts from being emitted."
+  ],
+  "projects": [
+    {
+      "id": "supabase",
+      "name": "Supabase",
+      "category": "api-cloud-service",
+      "repo": "supabase/supabase",
+      "commit": "ddd6711b0da9fdb046ab45ebda58e31cdab70aad",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "docker/README.md", "snapshot": "docker-README.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "docker-README.md", "needle": "Prerequisites (Git and Docker)", "claim": "The Docker self-hosting path requires Git and Docker."},
+        {"source": "docker-README.md", "needle": "The default configuration is not secure for production use.", "claim": "The default configuration is not suitable for production."}
+      ],
+      "missing": [
+        "The pinned sources delegate initial setup to an unpinned external guide and contain no complete first-start command sequence.",
+        "The pinned sources do not define an observable local success response."
+      ]
+    },
+    {
+      "id": "appwrite",
+      "name": "Appwrite",
+      "category": "api-cloud-service",
+      "repo": "appwrite/appwrite",
+      "commit": "62e9fdfdca1d688181036830e8cbf6ede235b707",
+      "license": "BSD-3-Clause",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "Before running the installation command", "claim": "Docker is required before installation."},
+        {"source": "README.md", "needle": "docker run -it --rm", "claim": "The Unix installer is launched with the documented Docker command."},
+        {"source": "README.md", "needle": "Once the installer is running", "claim": "Port 20080 hosts the setup wizard and port 80 hosts the console after setup."},
+        {"source": "README.md", "needle": "If install or upgrade fails with an error", "claim": "A Docker API mismatch can be handled with DOCKER_API_VERSION."}
+      ],
+      "guide": {
+        "goal": "Start the Appwrite self-hosting installer on Unix and reach the setup wizard. This does not cover production hardening or upgrades.",
+        "prerequisites": ["Docker CLI is installed and the Docker daemon is running.", "TCP port 20080 is available and reachable from the browser."],
+        "inputs": ["Working directory: an empty directory where ./appwrite may be created.", "Platform: Unix-compatible shell."],
+        "steps": [
+          {
+            "action": "From the chosen working directory, launch the installer.",
+            "command": "docker run -it --rm \\\n  --publish 20080:20080 \\\n  --volume /var/run/docker.sock:/var/run/docker.sock \\\n  --volume \"$(pwd)\"/appwrite:/usr/src/code/appwrite:rw \\\n  --entrypoint=\"install\" \\\n  appwrite/appwrite:2.3.0",
+            "success": "The installer remains running and the setup wizard is available at http://localhost:20080."
+          },
+          {
+            "action": "Complete the setup wizard in the browser.",
+            "success": "After setup and startup complete, the Appwrite console is available at http://localhost."
+          }
+        ],
+        "validation": "Open http://localhost and confirm that the Appwrite console loads.",
+        "failures": ["If Docker reports an API version mismatch, rerun the same command with --env DOCKER_API_VERSION set to the maximum supported version shown in the error.", "If the wizard is unreachable on a remote host, allow inbound access to TCP port 20080 until installation completes."],
+        "boundaries": ["The command mounts the Docker socket and creates or modifies ./appwrite.", "Do not rerun the installer over an existing deployment as an upgrade; use the documented upgrade flow.", "Retry only after stopping the failed installer container or resolving the reported Docker error."],
+        "termination": "Stop when the console loads at http://localhost; production configuration is outside this quickstart."
+      }
+    },
+    {
+      "id": "hasura",
+      "name": "Hasura GraphQL Engine",
+      "category": "api-cloud-service",
+      "repo": "hasura/graphql-engine",
+      "commit": "94915fe51d6d21bd7f6d4452dc16221bef8cfefd",
+      "license": "Apache-2.0 core",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "V2-README.md", "snapshot": "V2-README.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "V2-README.md", "needle": "Other deployment methods", "claim": "Docker deployment is delegated to external guides or install manifests."},
+        {"source": "README.md", "needle": "Hasura V2 is the current stable version", "claim": "The pinned root README describes V2 as the current stable engine."}
+      ],
+      "missing": [
+        "The authorized Markdown sources do not provide a complete local start command.",
+        "The authorized sources do not provide a local success request and response."
+      ]
+    },
+    {
+      "id": "pocketbase",
+      "name": "PocketBase",
+      "category": "api-cloud-service",
+      "repo": "pocketbase/pocketbase",
+      "commit": "5cec579da984436a258602a46a96302fbd31f77c",
+      "license": "MIT",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE.md", "snapshot": "LICENSE.md"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "Install Go 1.27+", "claim": "Building the pinned example requires Go 1.27 or later."},
+        {"source": "README.md", "needle": "CGO_ENABLED=0 go build", "claim": "The base example can be built with CGO disabled."},
+        {"source": "README.md", "needle": "./base serve", "claim": "The built base executable starts with the serve subcommand."},
+        {"source": "README.md", "needle": "go test ./...", "claim": "The repository test command is go test ./... ."}
+      ],
+      "guide": {
+        "goal": "Build and start the minimal PocketBase standalone example from a pinned checkout. This does not configure a production deployment.",
+        "prerequisites": ["Go 1.27 or later is installed.", "The PocketBase repository is checked out at the benchmark commit.", "A supported GOOS and GOARCH pair from the source table is in use."],
+        "inputs": ["Repository checkout path.", "Local TCP ports required by the default server must be available."],
+        "steps": [
+          {"action": "From the repository root, enter the base example.", "command": "cd examples/base", "success": "The current directory contains main.go."},
+          {"action": "Build the standalone executable.", "command": "CGO_ENABLED=0 go build", "success": "The command exits with code 0 and creates ./base."},
+          {"action": "Start the server.", "command": "./base serve", "success": "The process remains running instead of exiting with an error."}
+        ],
+        "validation": "In another terminal, run go test ./... from the repository root; a successful check exits with code 0.",
+        "failures": ["If go reports an unsupported version, install Go 1.27 or later and rebuild.", "If ./base is missing, return to examples/base and rerun the build command."],
+        "boundaries": ["The build creates a local executable.", "Starting the server can create local application data.", "The start command is not idempotent while another process is already using its ports; stop the existing process before retrying."],
+        "termination": "Stop when ./base serve remains running and the repository tests have exited with code 0."
+      }
+    },
+    {
+      "id": "threejs",
+      "name": "Three.js",
+      "category": "runtime-library",
+      "repo": "mrdoob/three.js",
+      "commit": "1c4264a6392a5625bad4b0ad0559cfa24b73b2eb",
+      "license": "MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "import * as THREE from 'three';", "claim": "The sample imports the three package and renders an animated cube."},
+        {"source": "README.md", "needle": "If everything goes well", "claim": "The visible success result is the linked animated scene."}
+      ],
+      "missing": [
+        "The pinned README does not specify package installation.",
+        "The sample lacks a complete HTML entry point and local serving command."
+      ]
+    },
+    {
+      "id": "babylonjs",
+      "name": "Babylon.js",
+      "category": "runtime-library",
+      "repo": "BabylonJS/Babylon.js",
+      "commit": "736e3a21d18a2ab2f60de7295f4ade4f5fac21e5",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "readme.md", "snapshot": "README.md"},
+        {"path": "license.md", "snapshot": "LICENSE.md"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "npm install babylonjs --save", "claim": "The package can be installed from npm."},
+        {"source": "README.md", "needle": "var canvas = document.getElementById", "claim": "The sample expects a canvas element named renderCanvas."},
+        {"source": "README.md", "needle": "The CDN should not be used in production", "claim": "The project CDN is limited to learning and small experiments."}
+      ],
+      "missing": [
+        "The pinned sample does not include the required HTML canvas markup.",
+        "The pinned source does not define a local build or serving command and observable final check."
+      ]
+    },
+    {
+      "id": "react-native",
+      "name": "React Native",
+      "category": "runtime-library",
+      "repo": "facebook/react-native",
+      "commit": "b71d466561f128272ab707e6a13b02ab76497abe",
+      "license": "MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "npx create-expo-app@latest", "claim": "The recommended framework path starts by creating an Expo app."},
+        {"source": "README.md", "needle": "most developers benefit from one", "claim": "The README recommends using a framework for most developers."}
+      ],
+      "missing": [
+        "The pinned README delegates environment setup and application startup to external documentation.",
+        "The pinned source does not define a final observable success signal."
+      ]
+    },
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg",
+      "category": "runtime-library",
+      "repo": "FFmpeg/FFmpeg",
+      "commit": "59913ff57073c536e3171aa147fd15af2bbbc978",
+      "license": "LGPL-2.1-or-later by default; optional GPL components",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "INSTALL.md", "snapshot": "INSTALL.md"},
+        {"path": "doc/fftools-common-opts.texi", "snapshot": "fftools-common-opts.texi"},
+        {"path": "LICENSE.md", "snapshot": "LICENSE.md"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "collection of libraries and tools", "claim": "FFmpeg provides libraries and command-line tools for multimedia processing."},
+        {"source": "INSTALL.md", "needle": "./configure", "claim": "The source build begins by running ./configure."},
+        {"source": "INSTALL.md", "needle": "GNU Make 3.81 or later", "claim": "The source build requires GNU Make 3.81 or later."},
+        {"source": "INSTALL.md", "needle": "make install", "claim": "Installation is a separate optional step after the build."},
+        {"source": "fftools-common-opts.texi", "needle": "@item -version", "claim": "The -version option prints version information."},
+        {"source": "LICENSE.md", "needle": "explicitly pass `--enable-gpl`", "claim": "Enabling GPL components changes the applicable license from the default LGPL combination."}
+      ],
+      "guide": {
+        "goal": "Build the pinned FFmpeg source and verify the resulting command-line tool. This does not install it system-wide or enable optional external components.",
+        "prerequisites": ["GNU Make 3.81 or later is installed.", "The FFmpeg repository is checked out at the benchmark commit.", "Run in an environment where the repository configure script can complete."],
+        "inputs": ["Repository root path.", "Configure options: none; optional external components remain disabled."],
+        "steps": [
+          {"action": "From the repository root, generate the build configuration.", "command": "./configure", "success": "The command exits with code 0 and creates the build configuration."},
+          {"action": "Build FFmpeg.", "command": "make", "success": "The command exits with code 0 and creates the local ffmpeg executable."},
+          {"action": "Print the built executable's version.", "command": "./ffmpeg -version", "success": "The command exits with code 0 and prints FFmpeg version information."}
+        ],
+        "validation": "The local ./ffmpeg -version command exits with code 0 and prints version information.",
+        "failures": ["If configure exits nonzero, resolve the dependency named in its output and rerun configure before make.", "If make is older than 3.81, install a supported GNU Make version and rebuild."],
+        "boundaries": ["The configure and make commands create files in the source checkout.", "This guide does not run make install and therefore does not modify system installation paths.", "Optional GPL components are disabled unless --enable-gpl is explicitly passed; changing that option changes the licensing boundary.", "Rerunning configure and make in the same checkout is allowed; after changing configure options, rebuild before validating."],
+        "termination": "Stop when ./ffmpeg -version exits with code 0; system-wide installation and media conversion are outside this quickstart."
+      }
+    },
+    {
+      "id": "livekit",
+      "name": "LiveKit",
+      "category": "cloud-product-analog",
+      "repo": "livekit/livekit",
+      "commit": "6b2e3ece698e84d8dde915bd85d298bb0e245c27",
+      "license": "Apache-2.0",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "brew install livekit", "claim": "The macOS package is installed with Homebrew."},
+        {"source": "README.md", "needle": "livekit-server --dev", "claim": "Development mode starts with livekit-server --dev."},
+        {"source": "README.md", "needle": "lk room join", "claim": "The CLI can publish demo media to a local room."},
+        {"source": "README.md", "needle": "placeholder API key/secret pair", "claim": "Development mode uses placeholder credentials that are not for production."}
+      ],
+      "guide": {
+        "goal": "Start a local LiveKit development server on macOS and publish demo media. This does not configure production deployment.",
+        "prerequisites": ["Homebrew is installed.", "Ports required by the LiveKit development server are available.", "The commands run only on a local development machine."],
+        "inputs": ["Server URL: ws://localhost:7880.", "Development API key: devkey.", "Development API secret: secret.", "Room: my-first-room; identity: bot-user1."],
+        "steps": [
+          {"action": "Install the LiveKit server and CLI with Homebrew.", "command": "brew install livekit", "success": "The command exits with code 0 and livekit-server and lk are available on PATH."},
+          {"action": "Start the server in development mode.", "command": "livekit-server --dev", "success": "The process remains running and reports the development key devkey and secret secret."},
+          {"action": "From another terminal, publish demo media.", "command": "lk room join \\\n  --url ws://localhost:7880 \\\n  --api-key devkey --api-secret secret \\\n  --identity bot-user1 \\\n  --publish-demo \\\n  my-first-room", "success": "The CLI joins my-first-room and continues publishing the looped demo video."}
+        ],
+        "validation": "The lk process remains connected and publishes demo media to my-first-room.",
+        "failures": ["If livekit-server is not found, rerun brew install livekit and verify Homebrew's bin directory is on PATH.", "If the publisher cannot connect, confirm the server process is still running and the URL is ws://localhost:7880."],
+        "boundaries": ["Development credentials are placeholders and must not be reused in production.", "The commands start long-running local processes and publish synthetic media.", "Stop an existing server or publisher before retrying; duplicate starts are not idempotent."],
+        "termination": "Stop when the demo publisher is connected; terminate both foreground processes when the experiment is complete."
+      }
+    },
+    {
+      "id": "apisix",
+      "name": "Apache APISIX",
+      "category": "cloud-product-analog",
+      "repo": "apache/apisix",
+      "commit": "271e799696370769ef3ab876f89f21951414dc3b",
+      "license": "Apache-2.0",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "curl -sL https://run.api7.ai/apisix/quickstart | sh", "claim": "The official quickstart pipes a remote script to the shell."},
+        {"source": "README.md", "needle": "curl \"http://127.0.0.1:9080\" --head", "claim": "Port 9080 can be checked for the APISIX Server header."},
+        {"source": "README.md", "needle": "Create your first route", "claim": "A route is created through the Admin API on port 9180."}
+      ],
+      "guide": {
+        "goal": "Start Apache APISIX locally, create one route, and proxy a request to httpbin. This is an evaluation setup, not a production deployment.",
+        "prerequisites": ["Docker is installed and running.", "Ports 9080 and 9180 are available.", "The machine can reach run.api7.ai and httpbin.org."],
+        "inputs": ["Route ID: 1.", "Public route URI: /get.", "Upstream: httpbin.org:80."],
+        "steps": [
+          {"action": "Review the remote quickstart URL, then run the official installer.", "command": "curl -sL https://run.api7.ai/apisix/quickstart | sh", "success": "APISIX and its etcd configuration store start without a shell error."},
+          {"action": "Check the gateway listener.", "command": "curl \"http://127.0.0.1:9080\" --head | grep Server", "success": "The command prints a Server header and exits with code 0."},
+          {"action": "Create route 1 through the local Admin API.", "command": "curl -i \"http://127.0.0.1:9180/apisix/admin/routes/1\" -X PUT -d '{\n  \"uri\": \"/get\",\n  \"upstream\": {\n    \"type\": \"roundrobin\",\n    \"nodes\": {\"httpbin.org:80\": 1}\n  }\n}'", "success": "The Admin API returns an HTTP success response."},
+          {"action": "Send a request through the route.", "command": "curl \"http://127.0.0.1:9080/get\"", "success": "The command returns the upstream httpbin response."}
+        ],
+        "validation": "The /get request returns an httpbin response through port 9080.",
+        "failures": ["If the listener check fails, inspect the quickstart command output and confirm Docker is running.", "If route creation or proxying fails, confirm ports 9180 and 9080 are reachable and httpbin.org resolves."],
+        "boundaries": ["The first command downloads and executes a remote shell script; inspect it before execution in a trusted environment.", "Route creation changes local gateway configuration.", "PUT on route ID 1 replaces that route deterministically, but retry only after confirming the Admin API is reachable."],
+        "termination": "Stop after /get returns the upstream response; cleanup behavior is outside the pinned README."
+      }
+    },
+    {
+      "id": "opensearch",
+      "name": "OpenSearch",
+      "category": "cloud-product-analog",
+      "repo": "opensearch-project/OpenSearch",
+      "commit": "5ab501b5c99787a3df516e1e9657d4a8b3a4935a",
+      "license": "Apache-2.0",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "DEVELOPER_GUIDE.md", "snapshot": "DEVELOPER_GUIDE.md"},
+        {"path": "LICENSE.txt", "snapshot": "LICENSE.txt"}
+      ],
+      "supported": [
+        {"source": "DEVELOPER_GUIDE.md", "needle": "JDK 21 is the minimum supported", "claim": "JDK 21 is the minimum supported build JDK."},
+        {"source": "DEVELOPER_GUIDE.md", "needle": "./gradlew run", "claim": "The Gradle run task builds and starts OpenSearch."},
+        {"source": "DEVELOPER_GUIDE.md", "needle": "publish_address {127.0.0.1:9200}", "claim": "Startup logs expose the local HTTP address and a started message."},
+        {"source": "DEVELOPER_GUIDE.md", "needle": "curl localhost:9200", "claim": "The local HTTP endpoint returns cluster metadata."}
+      ],
+      "guide": {
+        "goal": "Build and start OpenSearch from a pinned local checkout, then query its local HTTP endpoint. This does not install plugins or prepare production configuration.",
+        "prerequisites": ["JDK 21 or later is installed.", "JAVA_HOME points to that JDK.", "The OpenSearch repository is checked out at the benchmark commit.", "Docker is installed for build tasks that require it."],
+        "inputs": ["Repository root path.", "Local port 9200 must be available."],
+        "steps": [
+          {"action": "From the repository root, start OpenSearch with the Gradle wrapper.", "command": "./gradlew run", "success": "Logs include publish_address for 127.0.0.1:9200 and a started message."},
+          {"action": "From another terminal, query the server.", "command": "curl localhost:9200", "success": "The response is JSON containing name, cluster_name, and version fields."}
+        ],
+        "validation": "The curl response contains cluster metadata and the run task remains active.",
+        "failures": ["If Gradle cannot find Java, set JAVA_HOME to a JDK 21 installation and retry.", "If port 9200 is unavailable, stop the conflicting local process before retrying."],
+        "boundaries": ["The Gradle task downloads dependencies, builds artifacts, and starts a long-running local process.", "The run command is not idempotent while another node is using port 9200.", "Do not expose the development node externally; external binding requires separate firewall and security decisions."],
+        "termination": "Stop when curl returns cluster metadata; terminate the Gradle run process after the experiment."
+      }
+    },
+    {
+      "id": "minio",
+      "name": "MinIO",
+      "category": "cloud-product-analog",
+      "repo": "minio/minio",
+      "commit": "7aac2a2c5b7c882e68c1ce017d8256be2feea27f",
+      "license": "AGPL-3.0",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "THIS REPOSITORY IS NO LONGER MAINTAINED", "claim": "The repository is no longer maintained."},
+        {"source": "README.md", "needle": "Minimum version required is", "claim": "The source build requires Go 1.24 or later."},
+        {"source": "README.md", "needle": "Start MinIO by running", "claim": "The server accepts an empty data directory path."},
+        {"source": "README.md", "needle": "http://127.0.0.1:9000", "claim": "The embedded browser can be reached on local port 9000."}
+      ],
+      "guide": {
+        "goal": "Build and start the pinned MinIO source locally and open its object browser. This is not a supported production deployment.",
+        "prerequisites": ["Go 1.24 or later is installed.", "The MinIO repository is checked out at the benchmark commit.", "Ports 9000 and the selected console port are available.", "Use is compatible with AGPL-3.0 obligations."],
+        "inputs": ["Repository root path.", "Empty local data directory: ./data."],
+        "steps": [
+          {"action": "From the repository root, build MinIO.", "command": "go build", "success": "The command exits with code 0 and creates ./minio."},
+          {"action": "Create an empty data directory.", "command": "mkdir -p data", "success": "The local ./data directory exists."},
+          {"action": "Start the server from the pinned build.", "command": "./minio server ./data", "success": "The process remains running and accepts local connections."},
+          {"action": "Open the embedded object browser.", "success": "http://127.0.0.1:9000 loads a MinIO login page."}
+        ],
+        "validation": "Open http://127.0.0.1:9000 and confirm that the login page loads.",
+        "failures": ["If go build rejects the toolchain, install Go 1.24 or later and rebuild.", "If the browser cannot connect, confirm the server process is running and port 9000 is free."],
+        "boundaries": ["The repository is no longer maintained and the source disclaims production support.", "The build creates a binary and the server writes data under ./data.", "The documented default root credentials must not be used for production.", "A second server start is not idempotent while the same ports or data directory are in use."],
+        "termination": "Stop when the browser login page loads; terminate the server after the experiment."
+      }
+    }
+  ]
+}

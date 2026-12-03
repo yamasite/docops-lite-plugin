@@ -1,0 +1,411 @@
+{
+  "schema_version": "docops/open-source-benchmark/v1",
+  "benchmark_id": "OSB-20260924-010",
+  "task": "Create a one-page dual-audience local first-success quickstart using only pinned repository sources.",
+  "publish_target": "public",
+  "evidence_gate": true,
+  "findings": [
+    "This breadth round samples training, inference, model serving, and ML lifecycle systems without treating project popularity as evidence completeness.",
+    "Root overviews often identify the product but delegate installation or first-use details to external documentation.",
+    "Selected repository-local install or build files were included when their conventional paths were found, but partial commands do not satisfy all ten claim-level evidence slots.",
+    "A blocked outcome preserves the evidence boundary and does not imply that the product itself is unusable."
+  ],
+  "projects": [
+    {
+      "id": "pytorch",
+      "name": "PyTorch",
+      "category": "machine-learning",
+      "repo": "pytorch/pytorch",
+      "commit": "fc6c9cdfd4c55eb9a9df3f3923b8d808c1cf1ae3",
+      "license": "BSD-3-Clause",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "<source media=\"(prefers-color-scheme: dark)\" srcset=\"https://github.com/pytorch/pytorch/raw/main/docs/source/_static/img/pytorch-logo-light.png\" />",
+          "claim": "The pinned repository overview identifies PyTorch and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "tensorflow",
+      "name": "TensorFlow",
+      "category": "machine-learning",
+      "repo": "tensorflow/tensorflow",
+      "commit": "3d237c04c13b7849a1dd3cabb201ab0574630815",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "<img src=\"https://www.tensorflow.org/images/tf_logo_horizontal.png\">",
+          "claim": "The pinned repository overview identifies TensorFlow and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "scikit-learn",
+      "name": "scikit-learn",
+      "category": "machine-learning",
+      "repo": "scikit-learn/scikit-learn",
+      "commit": "4c0c55701eded1f9e4fbbc51ec90a543288610b2",
+      "license": "BSD-3-Clause",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.rst",
+          "snapshot": "README.rst"
+        },
+        {
+          "path": "COPYING",
+          "snapshot": "COPYING"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.rst",
+          "needle": ".. |GitHubActions| image:: https://github.com/scikit-learn/scikit-learn/actions/workflows/unit-tests.yml/badge.svg?",
+          "claim": "The pinned repository overview identifies scikit-learn and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "keras",
+      "name": "Keras",
+      "category": "machine-learning",
+      "repo": "keras-team/keras",
+      "commit": "d5edb34b5a94f88667181e0c941a741b4b099f26",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "# Keras 3: Deep Learning for Humans",
+          "claim": "The pinned repository overview identifies Keras and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "transformers",
+      "name": "Transformers",
+      "category": "machine-learning",
+      "repo": "huggingface/transformers",
+      "commit": "010f0ca2ec23d181d8265f8296fa28c41e9196fe",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "<source media=\"(prefers-color-scheme: dark)\" srcset=\"https://huggingface.co/datasets/huggingface/documentation-images/raw/main/transformers-logo-dark.svg\">",
+          "claim": "The pinned repository overview identifies Transformers and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "llama-cpp",
+      "name": "llama.cpp",
+      "category": "machine-learning",
+      "repo": "ggml-org/llama.cpp",
+      "commit": "53ed051ce5e8193652e449f43216ca3859454f49",
+      "license": "MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "# llama.cpp",
+          "claim": "The pinned repository overview identifies llama.cpp and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "ray",
+      "name": "Ray",
+      "category": "machine-learning",
+      "repo": "ray-project/ray",
+      "commit": "0786018e9af3c4bdfe63bd971324f22c06514c8c",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.rst",
+          "snapshot": "README.rst"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.rst",
+          "needle": ":target: http://docs.ray.io/en/master/?badge=master",
+          "claim": "The pinned repository overview identifies Ray and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "mlflow",
+      "name": "MLflow",
+      "category": "machine-learning",
+      "repo": "mlflow/mlflow",
+      "commit": "12471a5d496cb2fa79027c02bdc71ef3ac2e24f6",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE.txt",
+          "snapshot": "LICENSE.txt"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "<a href=\"https://mlflow.org/\">",
+          "claim": "The pinned repository overview identifies MLflow and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "bentoml",
+      "name": "BentoML",
+      "category": "machine-learning",
+      "repo": "bentoml/BentoML",
+      "commit": "517b343b81aeb0b01bbd908e58e53ad9c12ef7eb",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "<source media=\"(prefers-color-scheme: dark)\" srcset=\"https://github.com/bentoml/BentoML/assets/489344/d3e6c95d-d224-49a5-9cff-0789f094e127\">",
+          "claim": "The pinned repository overview identifies BentoML and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "xgboost",
+      "name": "XGBoost",
+      "category": "machine-learning",
+      "repo": "dmlc/xgboost",
+      "commit": "c2ca8c99a62ba3dc378e923703df0d8e35c07890",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "<img src=\"https://xgboost.ai/images/logo/xgboost-logo-trimmed.png\" width=200/> eXtreme Gradient Boosting",
+          "claim": "The pinned repository overview identifies XGBoost and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "mxnet",
+      "name": "Apache MXNet",
+      "category": "machine-learning",
+      "repo": "apache/mxnet",
+      "commit": "b84609d3fc73d20929c114eab95faaa56e6c5ede",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "~ to you under the Apache License, Version 2.0 (the",
+          "claim": "The pinned repository overview identifies Apache MXNet and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "lightning",
+      "name": "Lightning",
+      "category": "machine-learning",
+      "repo": "Lightning-AI/pytorch-lightning",
+      "commit": "84df182f50ab34301aabb3c0eb4031815bfb413d",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "<img alt=\"Lightning\" src=\"https://pl-bolts-doc-images.s3.us-east-2.amazonaws.com/app-2/ptl_banner.png\" width=\"800px\" style=\"max-width: 100%;\">",
+          "claim": "The pinned repository overview identifies Lightning and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    }
+  ]
+}

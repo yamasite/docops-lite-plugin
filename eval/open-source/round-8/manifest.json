@@ -1,0 +1,419 @@
+{
+  "schema_version": "docops/open-source-benchmark/v1",
+  "benchmark_id": "OSB-20260924-008",
+  "task": "Create a one-page dual-audience local first-success quickstart using only pinned repository sources.",
+  "publish_target": "public",
+  "evidence_gate": true,
+  "findings": [
+    "This breadth round samples relational, distributed, analytical, graph, and time-series databases without treating project popularity as evidence completeness.",
+    "Root overviews often identify the product but delegate installation or first-use details to external documentation.",
+    "Selected repository-local install or build files were included when their conventional paths were found, but partial commands do not satisfy all ten claim-level evidence slots.",
+    "A blocked outcome preserves the evidence boundary and does not imply that the product itself is unusable."
+  ],
+  "projects": [
+    {
+      "id": "postgres",
+      "name": "PostgreSQL",
+      "category": "database",
+      "repo": "postgres/postgres",
+      "commit": "4545cee303c257e58195e3d033c05bf38e2cd4d6",
+      "license": "PostgreSQL",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "COPYRIGHT",
+          "snapshot": "COPYRIGHT"
+        },
+        {
+          "path": "doc/src/sgml/installation.sgml",
+          "snapshot": "doc__src__sgml__installation.sgml"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "PostgreSQL Database Management System",
+          "claim": "The pinned repository overview identifies PostgreSQL and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "mariadb",
+      "name": "MariaDB",
+      "category": "database",
+      "repo": "MariaDB/server",
+      "commit": "45717ef4c736a6a92e0acf49399ce677bfcaea89",
+      "license": "GPL-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "COPYING",
+          "snapshot": "COPYING"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "# MariaDB Server",
+          "claim": "The pinned repository overview identifies MariaDB and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "duckdb",
+      "name": "DuckDB",
+      "category": "database",
+      "repo": "duckdb/duckdb",
+      "commit": "12633c226f827d4328a83e820d3d6a3f16195207",
+      "license": "MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "<source media=\"(prefers-color-scheme: light)\" srcset=\"logo/DuckDB_Logo-horizontal.svg\">",
+          "claim": "The pinned repository overview identifies DuckDB and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "cassandra",
+      "name": "Apache Cassandra",
+      "category": "database",
+      "repo": "apache/cassandra",
+      "commit": "ce5370276452db4e5981af48839861ef4911cbe2",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.asc",
+          "snapshot": "README.asc"
+        },
+        {
+          "path": "LICENSE.txt",
+          "snapshot": "LICENSE.txt"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.asc",
+          "needle": "Apache Cassandra",
+          "claim": "The pinned repository overview identifies Apache Cassandra and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "valkey",
+      "name": "Valkey",
+      "category": "database",
+      "repo": "valkey-io/valkey",
+      "commit": "03f0c4b99ae30eef64ce3ca06ddd798a50ba1a70",
+      "license": "BSD-3-Clause",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "COPYING",
+          "snapshot": "COPYING"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "This README is just a fast *quick start* document. More details can be found under [valkey.io](https://valkey.io/)",
+          "claim": "The pinned repository overview identifies Valkey and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "couchdb",
+      "name": "Apache CouchDB",
+      "category": "database",
+      "repo": "apache/couchdb",
+      "commit": "684e67c0da546493a3bb47d478c9c9cc6479d41e",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.rst",
+          "snapshot": "README.rst"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.rst",
+          "needle": "Apache CouchDB README",
+          "claim": "The pinned repository overview identifies Apache CouchDB and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "foundationdb",
+      "name": "FoundationDB",
+      "category": "database",
+      "repo": "apple/foundationdb",
+      "commit": "f54683cc56ba48ba41731005772b9092f8fa2492",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "<img alt=\"FoundationDB logo\" src=\"documentation/FDB_logo.png?raw=true\" width=\"400\">",
+          "claim": "The pinned repository overview identifies FoundationDB and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "tidb",
+      "name": "TiDB",
+      "category": "database",
+      "repo": "pingcap/tidb",
+      "commit": "4f27dad8db3971166156ad79a29c99e5d98dbcd2",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "<a href='https://www.pingcap.com/?utm_source=github&utm_medium=tidb'>",
+          "claim": "The pinned repository overview identifies TiDB and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "tikv",
+      "name": "TiKV",
+      "category": "database",
+      "repo": "tikv/tikv",
+      "commit": "115edc6e14a6a3bd88e0dfc603686d8bbb5848c8",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "<img src=\"images/tikv-logo.png\" alt=\"tikv_logo\" width=\"300\"/>",
+          "claim": "The pinned repository overview identifies TiKV and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "neo4j",
+      "name": "Neo4j",
+      "category": "database",
+      "repo": "neo4j/neo4j",
+      "commit": "54a7dcf7c2501b31866199143364c5332da8936f",
+      "license": "GPL-3.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.asciidoc",
+          "snapshot": "README.asciidoc"
+        },
+        {
+          "path": "LICENSE.txt",
+          "snapshot": "LICENSE.txt"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.asciidoc",
+          "needle": "= Neo4j: Graphs for Everyone =",
+          "claim": "The pinned repository overview identifies Neo4j and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "influxdb",
+      "name": "InfluxDB",
+      "category": "database",
+      "repo": "influxdata/influxdb",
+      "commit": "06200ef96ba82c5f6727e5038a83af8e722c6875",
+      "license": "MIT/Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "snapshot": "LICENSE-MIT"
+        },
+        {
+          "path": "LICENSE-APACHE",
+          "snapshot": "LICENSE-APACHE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "# InfluxDB 3 Core",
+          "claim": "The pinned repository overview identifies InfluxDB and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "questdb",
+      "name": "QuestDB",
+      "category": "database",
+      "repo": "questdb/questdb",
+      "commit": "f96b1179b7ce26ceefe4326471785f09aa1476e7",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE.txt",
+          "snapshot": "LICENSE.txt"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "<a href=\"https://questdb.com/\" target=\"blank\"><img alt=\"QuestDB Logo\" src=\"https://questdb.com/img/questdb-logo-themed.svg\" width=\"305px\"/></a>",
+          "claim": "The pinned repository overview identifies QuestDB and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    }
+  ]
+}

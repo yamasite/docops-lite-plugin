@@ -1,0 +1,37 @@
+{
+  "name": "docops-lite",
+  "version": "0.3.0",
+  "description": "面向没有专职 TW 的团队，由人控制目标、事实和风险，Agent 执行面向人类或 Agent 的文档全生命周期工作。",
+  "author": {
+    "name": "王璐",
+    "email": "wanglu.lutkin@bytedance.com"
+  },
+  "license": "MIT",
+  "keywords": [
+    "docops",
+    "technical-writing",
+    "documentation-maintenance",
+    "no-tw-team",
+    "lark-doc"
+  ],
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "DocOps Lite",
+    "shortDescription": "人类可控的文档全生命周期 Agent",
+    "longDescription": "面向没有专职 TW 的团队：人负责目标、事实、范围和风险决策，Agent 在授权范围内执行资产盘点、研究、规划、写作、证据覆盖检查、维护、验证与交付，并产出供人类或 Agent 使用的文档。",
+    "developerName": "王璐",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "盘点现有文档资产并识别近期变更。",
+      "根据 PRD 创建一份新的技术文档。",
+      "管理存量文档的维护队列并同步更新。",
+      "列出当前需要我决策的文档事项。"
+    ],
+    "brandColor": "#10B981"
+  }
+}

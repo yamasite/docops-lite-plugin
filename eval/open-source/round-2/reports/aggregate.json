@@ -1,0 +1,206 @@
+{
+  "schema_version": "docops/open-source-aggregate/v1",
+  "benchmark_id": "OSB-20260924-002",
+  "generated_at": "2026-09-24T06:23:28Z",
+  "scope": {
+    "projects": 12,
+    "categories": 5,
+    "condition": "full_plugin_only",
+    "product_execution": "not_run",
+    "blind_human_review": "not_run"
+  },
+  "outcomes": {
+    "evidence_blocked": 8,
+    "release_ready": 4
+  },
+  "by_category": {
+    "agent-framework": {
+      "evidence_blocked": 5
+    },
+    "data-platform": {
+      "release_ready": 1,
+      "evidence_blocked": 1
+    },
+    "workflow-orchestration": {
+      "release_ready": 1,
+      "evidence_blocked": 1
+    },
+    "observability": {
+      "release_ready": 1,
+      "evidence_blocked": 1
+    },
+    "developer-platform": {
+      "release_ready": 1
+    }
+  },
+  "common_rubric_failures": {
+    "UF_H_TERMS": 12,
+    "UF_A_INPUT": 12,
+    "UF_PRECONDITION": 8,
+    "UF_SEQUENCE": 8,
+    "UF_SUCCESS": 8,
+    "UF_RECOVERY": 8,
+    "UF_CONSISTENCY": 8,
+    "UF_H_FLOW": 8,
+    "UF_A_BRANCH": 8,
+    "UF_A_EXTRACT": 8
+  },
+  "projects": [
+    {
+      "id": "langchain",
+      "name": "LangChain",
+      "category": "agent-framework",
+      "commit": "7622d3dce760ac4be6d9aef4c653277e06064aea",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "langgraph",
+      "name": "LangGraph",
+      "category": "agent-framework",
+      "commit": "7daa3ab49d678a5da75edb08baa87db4a2be52c3",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "deepagents",
+      "name": "Deep Agents",
+      "category": "agent-framework",
+      "commit": "ca5f0e5eae7ee749e81ae8e9e3bbc1762447fcc2",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "llama-index",
+      "name": "LlamaIndex",
+      "category": "agent-framework",
+      "commit": "2232f3019f7aa581f455583262100111dff4a4d3",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "haystack",
+      "name": "Haystack",
+      "category": "agent-framework",
+      "commit": "43547276ad4fa8a4fc16181275541d78e8c64767",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "qdrant",
+      "name": "Qdrant",
+      "category": "data-platform",
+      "commit": "6ab21cac18ebb6f4ae29102c7f8f5cc11affd5de",
+      "outcome": "release_ready",
+      "rubric_passed": 14,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "clickhouse",
+      "name": "ClickHouse",
+      "category": "data-platform",
+      "commit": "41199c3478c1e28bfc4880c22448d6f75ead8bce",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "temporal",
+      "name": "Temporal",
+      "category": "workflow-orchestration",
+      "commit": "543367eec690da3c23e536cf5dfe76928af11b2c",
+      "outcome": "release_ready",
+      "rubric_passed": 14,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "airflow",
+      "name": "Apache Airflow",
+      "category": "workflow-orchestration",
+      "commit": "035af46b166e64977d786fc687fc856d2d24992b",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "grafana",
+      "name": "Grafana",
+      "category": "observability",
+      "commit": "2cdc027a4e6826cedab39915431e871585f6175e",
+      "outcome": "release_ready",
+      "rubric_passed": 14,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "otel-collector",
+      "name": "OpenTelemetry Collector",
+      "category": "observability",
+      "commit": "49c0708a0704826e2abe7f5b90e1ca5fca3f0622",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "backstage",
+      "name": "Backstage",
+      "category": "developer-platform",
+      "commit": "c4784704a55ff78db741babe8277c87fc85e4714",
+      "outcome": "release_ready",
+      "rubric_passed": 14,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    }
+  ]
+}

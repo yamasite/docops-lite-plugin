@@ -1,0 +1,69 @@
+{
+  "schema_version": "docops/evidence-map/v1",
+  "document": "guide.md",
+  "audience": "dual",
+  "claims": [
+    {
+      "claim_id": "CLM-20260924-001",
+      "location": "guide.md:L3-L5",
+      "claim": "The example service can be started locally.",
+      "critical": true,
+      "status": "supported",
+      "source_ids": ["SRC-20260924-001"]
+    },
+    {
+      "claim_id": "CLM-20260924-002",
+      "location": "guide.md:L15-L19",
+      "claim": "The documented container command starts the service.",
+      "critical": true,
+      "status": "supported",
+      "source_ids": ["SRC-20260924-001"]
+    }
+  ],
+  "requirements": {
+    "task": {
+      "status": "supported",
+      "claim_ids": ["CLM-20260924-001"]
+    },
+    "prerequisites": {
+      "status": "missing",
+      "next_action": "Find sources for Docker and port requirements."
+    },
+    "inputs": {
+      "status": "missing",
+      "next_action": "Find a source for the exact image reference."
+    },
+    "steps": {
+      "status": "supported",
+      "claim_ids": ["CLM-20260924-002"]
+    },
+    "success": {
+      "status": "missing",
+      "next_action": "Find a source for the health endpoint and response."
+    },
+    "recovery": {
+      "status": "missing",
+      "next_action": "Find a source for port-conflict recovery."
+    },
+    "side_effects": {
+      "status": "missing",
+      "next_action": "Find sources for image and container side effects."
+    },
+    "idempotency": {
+      "status": "missing",
+      "next_action": "Find a source for duplicate-run behavior."
+    },
+    "retry": {
+      "status": "missing",
+      "next_action": "Find a source for retry boundaries."
+    },
+    "termination": {
+      "status": "missing",
+      "next_action": "Find a source for shutdown and cleanup."
+    }
+  },
+  "execution": {
+    "status": "not_run",
+    "reason": "Product execution is outside this evaluation case."
+  }
+}

@@ -1,0 +1,427 @@
+{
+  "schema_version": "docops/open-source-benchmark/v1",
+  "benchmark_id": "OSB-20260924-013",
+  "task": "Create a one-page dual-audience local first-success quickstart using only pinned repository sources.",
+  "publish_target": "public",
+  "evidence_gate": true,
+  "findings": [
+    "This breadth round samples application, supply-chain, endpoint, and policy security tools without treating project popularity as evidence completeness.",
+    "Root overviews often identify the product but delegate installation or first-use details to external documentation.",
+    "Selected repository-local install or build files were included when their conventional paths were found, but partial commands do not satisfy all ten claim-level evidence slots.",
+    "A blocked outcome preserves the evidence boundary and does not imply that the product itself is unusable."
+  ],
+  "projects": [
+    {
+      "id": "osquery",
+      "name": "osquery",
+      "category": "security-tooling",
+      "repo": "osquery/osquery",
+      "commit": "1889d51f0d1680672016a801e9d65799eb5fc5dc",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE-Apache-2.0",
+          "snapshot": "LICENSE-Apache-2.0"
+        },
+        {
+          "path": "LICENSE-GPL-2.0",
+          "snapshot": "LICENSE-GPL-2.0"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "# osquery",
+          "claim": "The pinned repository overview identifies osquery and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "zaproxy",
+      "name": "ZAP",
+      "category": "security-tooling",
+      "repo": "zaproxy/zaproxy",
+      "commit": "5481c98687f6fe172d95eeeb214c10f5ffa3f11f",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        },
+        {
+          "path": "BUILDING.md",
+          "snapshot": "BUILDING.md"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "# [![](https://raw.githubusercontent.com/wiki/zaproxy/zaproxy/images/zap-by-checkmarx.png)](https://www.zaproxy.org)",
+          "claim": "The pinned repository overview identifies ZAP and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "sqlmap",
+      "name": "sqlmap",
+      "category": "security-tooling",
+      "repo": "sqlmapproject/sqlmap",
+      "commit": "8ac458c6bc81b0d8d22bf9fa4ca13b5317992fb3",
+      "license": "GPL-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "# sqlmap",
+          "claim": "The pinned repository overview identifies sqlmap and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "metasploit",
+      "name": "Metasploit Framework",
+      "category": "security-tooling",
+      "repo": "rapid7/metasploit-framework",
+      "commit": "7bdd390eaaf34a2b562b74added3492d0a37c6bc",
+      "license": "BSD-3-Clause",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "# Metasploit Framework",
+          "claim": "The pinned repository overview identifies Metasploit Framework and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "openvas",
+      "name": "OpenVAS Scanner",
+      "category": "security-tooling",
+      "repo": "greenbone/openvas-scanner",
+      "commit": "0389ad9e27c617e67699209b5e9a99bd6748bd8c",
+      "license": "GPL-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "COPYING",
+          "snapshot": "COPYING"
+        },
+        {
+          "path": "INSTALL.md",
+          "snapshot": "INSTALL.md"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "# OpenVAS Scanner",
+          "claim": "The pinned repository overview identifies OpenVAS Scanner and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "wazuh",
+      "name": "Wazuh",
+      "category": "security-tooling",
+      "repo": "wazuh/wazuh",
+      "commit": "2c5e3a92a5ca53af26e50191b594cad93d482df9",
+      "license": "GPL-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        },
+        {
+          "path": "INSTALL",
+          "snapshot": "INSTALL"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "# Wazuh",
+          "claim": "The pinned repository overview identifies Wazuh and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "dependency-check",
+      "name": "OWASP Dependency-Check",
+      "category": "security-tooling",
+      "repo": "dependency-check/DependencyCheck",
+      "commit": "3fe8aa4978758f0961cd58ec95e09f22e146b522",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE.txt",
+          "snapshot": "LICENSE.txt"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "# Dependency-Check",
+          "claim": "The pinned repository overview identifies OWASP Dependency-Check and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "grype",
+      "name": "Grype",
+      "category": "security-tooling",
+      "repo": "anchore/grype",
+      "commit": "41a43d8a85c10a4980572bed94377a120587dd76",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "<img alt=\"Grype logo\" src=\"https://user-images.githubusercontent.com/5199289/136855393-d0a9eef9-ccf1-4e2b-9d7c-7aad16a567e5.png\" width=\"234\">",
+          "claim": "The pinned repository overview identifies Grype and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "syft",
+      "name": "Syft",
+      "category": "security-tooling",
+      "repo": "anchore/syft",
+      "commit": "409ac78f62a44de7cffa5edaef2f05e41708a727",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "<img src=\"https://user-images.githubusercontent.com/5199289/136844524-1527b09f-c5cb-4aa9-be54-5aa92a6086c1.png\" width=\"271\" alt=\"Cute pink owl syft logo\">",
+          "claim": "The pinned repository overview identifies Syft and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "cosign",
+      "name": "Cosign",
+      "category": "security-tooling",
+      "repo": "sigstore/cosign",
+      "commit": "0c66ecdff337f647bbcb0259efe61a81e33a76e8",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "# cosign",
+          "claim": "The pinned repository overview identifies Cosign and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "certbot",
+      "name": "Certbot",
+      "category": "security-tooling",
+      "repo": "certbot/certbot",
+      "commit": "485649333422392901e7ef891630f0129985df8e",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.rst",
+          "snapshot": "README.rst"
+        },
+        {
+          "path": "LICENSE.txt",
+          "snapshot": "LICENSE.txt"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.rst",
+          "needle": "certbot/README.rst",
+          "claim": "The pinned repository overview identifies Certbot and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "opa",
+      "name": "Open Policy Agent",
+      "category": "security-tooling",
+      "repo": "open-policy-agent/opa",
+      "commit": "2dcd8ab9eacae0c6d43378cc80b4e5f9bed271a8",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "# ![logo](./logo/logo-144x144.png) Open Policy Agent",
+          "claim": "The pinned repository overview identifies Open Policy Agent and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    }
+  ]
+}

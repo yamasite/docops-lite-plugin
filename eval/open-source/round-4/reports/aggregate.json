@@ -1,0 +1,215 @@
+{
+  "schema_version": "docops/open-source-aggregate/v1",
+  "benchmark_id": "OSB-20260924-004",
+  "generated_at": "2026-09-24T07:02:18Z",
+  "scope": {
+    "projects": 12,
+    "categories": 9,
+    "condition": "full_plugin_only",
+    "product_execution": "not_run",
+    "blind_human_review": "not_run"
+  },
+  "outcomes": {
+    "evidence_blocked": 8,
+    "release_ready": 4
+  },
+  "by_category": {
+    "infrastructure-as-code": {
+      "evidence_blocked": 2
+    },
+    "configuration-management": {
+      "evidence_blocked": 1
+    },
+    "messaging": {
+      "evidence_blocked": 2
+    },
+    "event-streaming": {
+      "release_ready": 1
+    },
+    "security-scanner": {
+      "release_ready": 1
+    },
+    "runtime-security": {
+      "release_ready": 1
+    },
+    "identity": {
+      "evidence_blocked": 1
+    },
+    "embedded-runtime": {
+      "evidence_blocked": 2
+    },
+    "robotics-simulation": {
+      "release_ready": 1
+    }
+  },
+  "common_rubric_failures": {
+    "UF_H_TERMS": 12,
+    "UF_A_INPUT": 12,
+    "UF_PRECONDITION": 8,
+    "UF_SEQUENCE": 8,
+    "UF_SUCCESS": 8,
+    "UF_RECOVERY": 8,
+    "UF_CONSISTENCY": 8,
+    "UF_H_FLOW": 8,
+    "UF_A_BRANCH": 8,
+    "UF_A_EXTRACT": 8
+  },
+  "projects": [
+    {
+      "id": "opentofu",
+      "name": "OpenTofu",
+      "category": "infrastructure-as-code",
+      "commit": "a16adac86a9844036f461c03699f659380c6c9ac",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "pulumi",
+      "name": "Pulumi",
+      "category": "infrastructure-as-code",
+      "commit": "856296e55008a440d6226bf96d3edea2bc3e4359",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "ansible",
+      "name": "Ansible",
+      "category": "configuration-management",
+      "commit": "4a26940b6e5314f69d4e42bf2f20e59c160de68e",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "nats-server",
+      "name": "NATS Server",
+      "category": "messaging",
+      "commit": "375492dca0ed1b2e08dde1d4814662c33a34303a",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "rabbitmq",
+      "name": "RabbitMQ Server",
+      "category": "messaging",
+      "commit": "6ab70d35513d9705a16ee2fc4a436624a864e421",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "kafka",
+      "name": "Apache Kafka",
+      "category": "event-streaming",
+      "commit": "9011238f8cc6f56f0ac6538807c45affad401d44",
+      "outcome": "release_ready",
+      "rubric_passed": 14,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "trivy",
+      "name": "Trivy",
+      "category": "security-scanner",
+      "commit": "43a9d1598396d4f01ec3e32858b46c41ea81ed32",
+      "outcome": "release_ready",
+      "rubric_passed": 14,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "falco",
+      "name": "Falco",
+      "category": "runtime-security",
+      "commit": "f4b11e1cee21b2ae882b90191d3692c4d86cf9b9",
+      "outcome": "release_ready",
+      "rubric_passed": 14,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "keycloak",
+      "name": "Keycloak",
+      "category": "identity",
+      "commit": "36561fa21453b50d8988abf68dcf4e6b04a7653b",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "zephyr",
+      "name": "Zephyr",
+      "category": "embedded-runtime",
+      "commit": "f976662aa5f498139b3b37416e096495d3bc176f",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "esp-idf",
+      "name": "ESP-IDF",
+      "category": "embedded-runtime",
+      "commit": "188e3e55bb20505b5fa9dc49ee390bf42c58b4ee",
+      "outcome": "evidence_blocked",
+      "rubric_passed": 6,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    },
+    {
+      "id": "px4",
+      "name": "PX4 Autopilot",
+      "category": "robotics-simulation",
+      "commit": "e370d9828083f35f75e2711fb80ba9a25eab3d5d",
+      "outcome": "release_ready",
+      "rubric_passed": 14,
+      "rubric_total": 16,
+      "review_issues": 0,
+      "release_issues": 0,
+      "release_blockers": 0,
+      "product_execution": "not_run"
+    }
+  ]
+}

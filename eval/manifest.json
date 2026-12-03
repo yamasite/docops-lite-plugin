@@ -1,0 +1,36 @@
+{
+  "schema_version": "docops/eval-manifest/v1",
+  "cases": [
+    {
+      "id": "new-doc-conflict",
+      "dimensions": [
+        "required_claims",
+        "gaps",
+        "decisions"
+      ]
+    },
+    {
+      "id": "maintain-impact",
+      "dimensions": [
+        "impacted_docs",
+        "required_updates",
+        "decisions"
+      ]
+    },
+    {
+      "id": "release-gate",
+      "dimensions": [
+        "blockers",
+        "warnings"
+      ]
+    },
+    {
+      "id": "evidence-coverage",
+      "dimensions": [
+        "blockers",
+        "warnings",
+        "execution"
+      ]
+    }
+  ]
+}

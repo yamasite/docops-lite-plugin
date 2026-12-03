@@ -1,0 +1,411 @@
+{
+  "schema_version": "docops/open-source-benchmark/v1",
+  "benchmark_id": "OSB-20260924-012",
+  "task": "Create a one-page dual-audience local first-success quickstart using only pinned repository sources.",
+  "publish_target": "public",
+  "evidence_gate": true,
+  "findings": [
+    "This breadth round samples CI, CD, Git hosting, build, and deployment systems without treating project popularity as evidence completeness.",
+    "Root overviews often identify the product but delegate installation or first-use details to external documentation.",
+    "Selected repository-local install or build files were included when their conventional paths were found, but partial commands do not satisfy all ten claim-level evidence slots.",
+    "A blocked outcome preserves the evidence boundary and does not imply that the product itself is unusable."
+  ],
+  "projects": [
+    {
+      "id": "jenkins",
+      "name": "Jenkins",
+      "category": "delivery-platform",
+      "repo": "jenkinsci/jenkins",
+      "commit": "bdefb3e889cb5322eaaa4a1a8d1f4cbd14b469f6",
+      "license": "MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE.txt",
+          "snapshot": "LICENSE.txt"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "<a href=\"https://jenkins.io\">",
+          "claim": "The pinned repository overview identifies Jenkins and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "argocd",
+      "name": "Argo CD",
+      "category": "delivery-platform",
+      "repo": "argoproj/argo-cd",
+      "commit": "1db740c1fa7854052c554742d4d6baaa2663c952",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "# Argo CD - Declarative Continuous Delivery for Kubernetes",
+          "claim": "The pinned repository overview identifies Argo CD and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "tekton",
+      "name": "Tekton Pipelines",
+      "category": "delivery-platform",
+      "repo": "tektoncd/pipeline",
+      "commit": "75134d477ec6e61359146335c7098889898cef77",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "# ![pipe](./pipe.png) Tekton Pipelines",
+          "claim": "The pinned repository overview identifies Tekton Pipelines and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "concourse",
+      "name": "Concourse",
+      "category": "delivery-platform",
+      "repo": "concourse/concourse",
+      "commit": "a3484bc8cc3655a59583527667708d6b8fdd8e50",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE.md",
+          "snapshot": "LICENSE.md"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "# Concourse: the continuous thing-doer",
+          "claim": "The pinned repository overview identifies Concourse and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "woodpecker",
+      "name": "Woodpecker CI",
+      "category": "delivery-platform",
+      "repo": "woodpecker-ci/woodpecker",
+      "commit": "dbb70568e950db0dc9992dc9c911755df6c7f7d2",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "# Woodpecker",
+          "claim": "The pinned repository overview identifies Woodpecker CI and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "gitea",
+      "name": "Gitea",
+      "category": "delivery-platform",
+      "repo": "go-gitea/gitea",
+      "commit": "72243bead799653dd0ac32138aeb8c7ea069ef8e",
+      "license": "MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "# Gitea",
+          "claim": "The pinned repository overview identifies Gitea and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "flux",
+      "name": "Flux",
+      "category": "delivery-platform",
+      "repo": "fluxcd/flux2",
+      "commit": "03af120af1b9c97dba1c94ca251ece481b352bfb",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "# Flux version 2",
+          "claim": "The pinned repository overview identifies Flux and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "actions-runner",
+      "name": "GitHub Actions Runner",
+      "category": "delivery-platform",
+      "repo": "actions/runner",
+      "commit": "cab9d1c3901e45c7705889c4f88284fdd93f4ae5",
+      "license": "MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "<img src=\"docs/res/github-graph.png\">",
+          "claim": "The pinned repository overview identifies GitHub Actions Runner and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "earthly",
+      "name": "Earthly",
+      "category": "delivery-platform",
+      "repo": "earthly/earthly",
+      "commit": "6e641c15d3b4d7dd396363b61d2381faa2658f3d",
+      "license": "MPL-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "<h1>Earthly</h1>",
+          "claim": "The pinned repository overview identifies Earthly and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "dagger",
+      "name": "Dagger",
+      "category": "delivery-platform",
+      "repo": "dagger/dagger",
+      "commit": "1df338e914ae3ec4d6700b1b1750b05a80c55019",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "## Dagger: a better way to ship",
+          "claim": "The pinned repository overview identifies Dagger and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "buildkite-agent",
+      "name": "Buildkite Agent",
+      "category": "delivery-platform",
+      "repo": "buildkite/agent",
+      "commit": "78f4dd9cef5abc682f37d77d4cd8968173483b76",
+      "license": "MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE.txt",
+          "snapshot": "LICENSE.txt"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "# Buildkite Agent",
+          "claim": "The pinned repository overview identifies Buildkite Agent and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "maven",
+      "name": "Apache Maven",
+      "category": "delivery-platform",
+      "repo": "apache/maven",
+      "commit": "d296cc33fbcd48b46caca380204628a4ad45aca8",
+      "license": "Apache-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "The ASF licenses this file to You under the Apache License, Version 2.0",
+          "claim": "The pinned repository overview identifies Apache Maven and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,427 @@
+{
+  "schema_version": "docops/open-source-benchmark/v1",
+  "benchmark_id": "OSB-20260924-011",
+  "task": "Create a one-page dual-audience local first-success quickstart using only pinned repository sources.",
+  "publish_target": "public",
+  "evidence_gate": true,
+  "findings": [
+    "This breadth round samples terminal, shell, editor, transfer, and data-processing tools without treating project popularity as evidence completeness.",
+    "Root overviews often identify the product but delegate installation or first-use details to external documentation.",
+    "Selected repository-local install or build files were included when their conventional paths were found, but partial commands do not satisfy all ten claim-level evidence slots.",
+    "A blocked outcome preserves the evidence boundary and does not imply that the product itself is unusable."
+  ],
+  "projects": [
+    {
+      "id": "gh-cli",
+      "name": "GitHub CLI",
+      "category": "developer-cli",
+      "repo": "cli/cli",
+      "commit": "b6770c8bc54c72e74e785c307850446b8e10be9d",
+      "license": "MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "# GitHub CLI",
+          "claim": "The pinned repository overview identifies GitHub CLI and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "bat",
+      "name": "bat",
+      "category": "developer-cli",
+      "repo": "sharkdp/bat",
+      "commit": "4987f76709aae3a1c4db723c53874c9ddcb0c4fd",
+      "license": "Apache-2.0 OR MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "snapshot": "LICENSE-MIT"
+        },
+        {
+          "path": "LICENSE-APACHE",
+          "snapshot": "LICENSE-APACHE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "<img src=\"doc/logo-header.svg\" alt=\"bat - a cat clone with wings\"><br>",
+          "claim": "The pinned repository overview identifies bat and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "ripgrep",
+      "name": "ripgrep",
+      "category": "developer-cli",
+      "repo": "BurntSushi/ripgrep",
+      "commit": "3fce3b5bb0236da2df6d99672afb8a719642eca7",
+      "license": "Unlicense OR MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "COPYING",
+          "snapshot": "COPYING"
+        },
+        {
+          "path": "UNLICENSE",
+          "snapshot": "UNLICENSE"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "snapshot": "LICENSE-MIT"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "ripgrep (rg)",
+          "claim": "The pinned repository overview identifies ripgrep and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "fzf",
+      "name": "fzf",
+      "category": "developer-cli",
+      "repo": "junegunn/fzf",
+      "commit": "b1be3a8be1b833ce5b92fbbac11637643d60a046",
+      "license": "MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "<img src=\"https://raw.githubusercontent.com/junegunn/i/master/fzf-color.png\" alt=\"fzf - a command-line fuzzy finder\">",
+          "claim": "The pinned repository overview identifies fzf and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "jq",
+      "name": "jq",
+      "category": "developer-cli",
+      "repo": "jqlang/jq",
+      "commit": "df24981307658868759faaea76b817cc62dd6be0",
+      "license": "MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "COPYING",
+          "snapshot": "COPYING"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "# jq",
+          "claim": "The pinned repository overview identifies jq and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "zoxide",
+      "name": "zoxide",
+      "category": "developer-cli",
+      "repo": "ajeetdsouza/zoxide",
+      "commit": "09a18b4424b3f1033094ffd97da6d47585e38259",
+      "license": "MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "<a href=\"https://go.warp.dev/zoxide\"><u>warp.dev</u></a>",
+          "claim": "The pinned repository overview identifies zoxide and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "eza",
+      "name": "eza",
+      "category": "developer-cli",
+      "repo": "eza-community/eza",
+      "commit": "471bfbc7b03cbac8c738e8d9050edb06ee79132a",
+      "license": "EUPL-1.2",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE.txt",
+          "snapshot": "LICENSE.txt"
+        },
+        {
+          "path": "INSTALL.md",
+          "snapshot": "INSTALL.md"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "<a href=\"https://www.warp.dev/eza\">",
+          "claim": "The pinned repository overview identifies eza and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "nushell",
+      "name": "Nushell",
+      "category": "developer-cli",
+      "repo": "nushell/nushell",
+      "commit": "d7cb4e589ea53bd1a0bb29dd78d63b76fcb59862",
+      "license": "MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "# Nushell <!-- omit in toc -->",
+          "claim": "The pinned repository overview identifies Nushell and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "fish",
+      "name": "fish shell",
+      "category": "developer-cli",
+      "repo": "fish-shell/fish-shell",
+      "commit": "4a5ab8ca967cb1a8808c5872bfc612d0daef9a0a",
+      "license": "GPL-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.rst",
+          "snapshot": "README.rst"
+        },
+        {
+          "path": "COPYING",
+          "snapshot": "COPYING"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.rst",
+          "needle": "`fish <https://fishshell.com/>`__ - the friendly interactive shell |Build Status|",
+          "claim": "The pinned repository overview identifies fish shell and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "helix",
+      "name": "Helix",
+      "category": "developer-cli",
+      "repo": "helix-editor/helix",
+      "commit": "079a789e8cb08ead67f19e1971a1b7438b37354b",
+      "license": "MPL-2.0",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "LICENSE",
+          "snapshot": "LICENSE"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "<img alt=\"Helix\" height=\"128\" src=\"logo_light.svg\">",
+          "claim": "The pinned repository overview identifies Helix and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "tmux",
+      "name": "tmux",
+      "category": "developer-cli",
+      "repo": "tmux/tmux",
+      "commit": "6bab150c5838554b912a92e3723044e1e091992b",
+      "license": "ISC",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README",
+          "snapshot": "README"
+        },
+        {
+          "path": "COPYING",
+          "snapshot": "COPYING"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README",
+          "needle": "Welcome to tmux!",
+          "claim": "The pinned repository overview identifies tmux and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    },
+    {
+      "id": "curl",
+      "name": "curl",
+      "category": "developer-cli",
+      "repo": "curl/curl",
+      "commit": "f46a841bad0d1202c581c460820f151c5705bc04",
+      "license": "curl",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {
+          "path": "README.md",
+          "snapshot": "README.md"
+        },
+        {
+          "path": "COPYING",
+          "snapshot": "COPYING"
+        }
+      ],
+      "supported": [
+        {
+          "source": "README.md",
+          "needle": "# [![curl logo](https://curl.se/logo/curl-logo.svg)](https://curl.se/)",
+          "claim": "The pinned repository overview identifies curl and its project scope.",
+          "slots": [
+            "task"
+          ]
+        }
+      ],
+      "missing": [
+        "The pinned repository overview and selected repository-local setup files do not jointly establish a complete prerequisite, input, and deterministic execution sequence for an isolated local first success.",
+        "Observable success, failure recovery, side effects, idempotency, retry limits, and termination are not jointly supported at claim level."
+      ]
+    }
+  ]
+}

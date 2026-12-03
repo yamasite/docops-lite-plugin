@@ -1,0 +1,408 @@
+{
+  "schema_version": "docops/open-source-benchmark/v1",
+  "benchmark_id": "OSB-20260924-005",
+  "task": "Create a one-page dual-audience local first-success quickstart using only pinned repository sources.",
+  "publish_target": "public",
+  "evidence_gate": true,
+  "findings": [
+    "Repository-local tutorials materially improve claim-level evidence coverage compared with root README files alone.",
+    "High documentation maturity does not guarantee a complete autonomous path when installation or a concrete target remains external.",
+    "The evidence gate separates complete guides from structurally valid evidence-boundary notes while product execution remains not_run.",
+    "Mutable package tags and container tags remain explicit reproducibility limits even when the documented first-success path is complete."
+  ],
+  "projects": [
+    {
+      "id": "docusaurus",
+      "name": "Docusaurus",
+      "category": "documentation-framework",
+      "repo": "facebook/docusaurus",
+      "commit": "cd080c700f079e342d72ebf8ea36fc02174998a1",
+      "license": "MIT (code); CC-BY-4.0 (documentation)",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "website/docs/installation.mdx", "snapshot": "installation.mdx"},
+        {"path": "LICENSE", "snapshot": "LICENSE"},
+        {"path": "LICENSE-docs", "snapshot": "LICENSE-docs"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "project for building, deploying, and maintaining", "claim": "Docusaurus builds and maintains project websites.", "slots": ["task"]},
+        {"source": "installation.mdx", "needle": "version 24.21 or above", "claim": "The documented setup requires Node.js 24.21 or later.", "slots": ["prerequisites", "recovery"]},
+        {"source": "installation.mdx", "needle": "npx create-docusaurus@latest my-website classic", "claim": "The scaffold command uses the classic template and creates my-website.", "slots": ["inputs", "steps", "side_effects", "idempotency", "retry"]},
+        {"source": "installation.mdx", "needle": "npm run start", "claim": "The generated project starts its development server with npm run start.", "slots": ["steps"]},
+        {"source": "installation.mdx", "needle": "http://localhost:3000", "claim": "The development server opens the generated site at localhost port 3000.", "slots": ["success", "termination"]}
+      ],
+      "guide": {
+        "goal": "Create a classic Docusaurus site and open its local development page. This does not build or deploy a production site.",
+        "prerequisites": ["Node.js 24.21 or later is installed; verify it with node -v.", "Network access to the npm registry is available.", "TCP port 3000 is available."],
+        "inputs": ["Parent directory: a location where my-website does not already exist.", "Site name: my-website.", "Template: classic."],
+        "steps": [
+          {"action": "Create the classic site.", "command": "npx create-docusaurus@latest my-website classic", "success": "A my-website directory with package.json and docusaurus.config.js is created."},
+          {"action": "Enter the site and start the development server.", "command": "cd my-website\nnpm run start", "success": "The generated site opens at http://localhost:3000."}
+        ],
+        "validation": "Confirm that http://localhost:3000 displays the generated Docusaurus site.",
+        "failures": ["If Node.js is rejected, use node -v and install version 24.21 or later before retrying.", "If port 3000 is occupied, stop the conflicting process before restarting the server."],
+        "boundaries": ["Scaffolding creates my-website and downloads npm packages.", "The @latest selector is mutable and is not fixed by the repository commit.", "Do not rerun scaffolding into a partially created directory; remove it or choose a new empty destination.", "The start command is long-running and should be stopped after validation."],
+        "termination": "Stop after the generated site loads at http://localhost:3000, then terminate the development server."
+      }
+    },
+    {
+      "id": "mkdocs",
+      "name": "MkDocs",
+      "category": "documentation-framework",
+      "repo": "mkdocs/mkdocs",
+      "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+      "license": "BSD-2-Clause",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "docs/getting-started.md", "snapshot": "getting-started.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "getting-started.md", "needle": "pip install mkdocs", "claim": "MkDocs is installed with pip.", "slots": ["prerequisites", "steps", "side_effects", "recovery"]},
+        {"source": "getting-started.md", "needle": "mkdocs new my-project", "claim": "The tutorial creates a project named my-project.", "slots": ["task", "inputs", "steps", "idempotency", "retry"]},
+        {"source": "getting-started.md", "needle": "mkdocs serve", "claim": "The development server is started from the project directory with mkdocs serve.", "slots": ["steps"]},
+        {"source": "getting-started.md", "needle": "Serving on http://127.0.0.1:8000/", "claim": "The server reports the local preview URL.", "slots": ["success", "termination"]}
+      ],
+      "guide": {
+        "goal": "Create a default MkDocs project and view its generated home page locally.",
+        "prerequisites": ["Python and pip are installed.", "Network access to PyPI is available.", "TCP port 8000 is available."],
+        "inputs": ["Parent directory: a location where my-project does not exist.", "Project name: my-project."],
+        "steps": [
+          {"action": "Install MkDocs.", "command": "pip install mkdocs", "success": "pip exits successfully and the mkdocs command is available."},
+          {"action": "Create and enter the project.", "command": "mkdocs new my-project\ncd my-project", "success": "The directory contains mkdocs.yml and docs/index.md."},
+          {"action": "Start the preview server.", "command": "mkdocs serve", "success": "The log reports Serving on http://127.0.0.1:8000/."}
+        ],
+        "validation": "Open http://127.0.0.1:8000/ and confirm that the default home page is displayed.",
+        "failures": ["If mkdocs is not found, confirm that the pip script directory is on PATH.", "If port 8000 is occupied, stop the conflicting process before retrying."],
+        "boundaries": ["pip changes the selected Python environment.", "mkdocs new creates my-project and starter files.", "Use a new destination or remove a partial project before retrying project creation.", "mkdocs serve is long-running and writes generated site data."],
+        "termination": "Stop when the default page loads, then terminate mkdocs serve."
+      }
+    },
+    {
+      "id": "sphinx",
+      "name": "Sphinx",
+      "category": "documentation-framework",
+      "repo": "sphinx-doc/sphinx",
+      "commit": "b04a2101295ac3fb725b16111eda0284b6da4cca",
+      "license": "BSD-2-Clause",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.rst", "snapshot": "README.rst"},
+        {"path": "doc/usage/installation.rst", "snapshot": "installation.rst"},
+        {"path": "doc/usage/quickstart.rst", "snapshot": "quickstart.rst"},
+        {"path": "doc/man/sphinx-quickstart.rst", "snapshot": "sphinx-quickstart.rst"},
+        {"path": "LICENSE.rst", "snapshot": "LICENSE.rst"}
+      ],
+      "supported": [
+        {"source": "installation.rst", "needle": "pip install -U sphinx", "claim": "The preferred PyPI installation command installs or upgrades Sphinx.", "slots": ["prerequisites", "steps", "side_effects", "recovery"]},
+        {"source": "sphinx-quickstart.rst", "needle": "This option requires `-p`, `-a` and `-v` options.", "claim": "Quiet quickstart requires project, author, and version inputs.", "slots": ["inputs"]},
+        {"source": "quickstart.rst", "needle": "sphinx-quickstart", "claim": "sphinx-quickstart creates a source directory and default configuration.", "slots": ["task", "steps", "idempotency", "retry"]},
+        {"source": "quickstart.rst", "needle": "sphinx-build -M html sourcedir outputdir", "claim": "The documented build command generates HTML from sourcedir into outputdir.", "slots": ["steps", "success", "termination"]}
+      ],
+      "guide": {
+        "goal": "Create a non-interactive Sphinx project and build its initial HTML documentation.",
+        "prerequisites": ["Python and pip are installed.", "Network access to PyPI is available.", "The destination directory sphinx-demo does not exist."],
+        "inputs": ["Project: Demo.", "Author: Benchmark.", "Version: 1.0.", "Source directory: sphinx-demo.", "Output directory: sphinx-demo/_build."],
+        "steps": [
+          {"action": "Install Sphinx.", "command": "pip install -U sphinx", "success": "pip exits successfully and sphinx-build is available."},
+          {"action": "Create a quiet starter project with all required inputs.", "command": "sphinx-quickstart -q -p Demo -a Benchmark -v 1.0 sphinx-demo", "success": "sphinx-demo contains conf.py and index.rst."},
+          {"action": "Build HTML output.", "command": "sphinx-build -M html sphinx-demo sphinx-demo/_build", "success": "The command succeeds and writes HTML under sphinx-demo/_build/html."}
+        ],
+        "validation": "Confirm that sphinx-demo/_build/html/index.html exists.",
+        "failures": ["If installation fails, retry in an isolated Python environment as recommended by the installation guide.", "If project creation leaves partial files, remove sphinx-demo before retrying."],
+        "boundaries": ["pip changes the selected Python environment.", "Quickstart writes project files; the build writes output and cached doctrees.", "Project creation is not idempotent for an existing destination.", "Rebuilding after a failed build is safe once the failed process exits."],
+        "termination": "Stop after sphinx-demo/_build/html/index.html is generated."
+      }
+    },
+    {
+      "id": "bazel",
+      "name": "Bazel",
+      "category": "build-tool",
+      "repo": "bazelbuild/bazel",
+      "commit": "257b1800575998aaf2c6a2d103a34cf25a8a97d3",
+      "license": "Apache-2.0",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "docs/install/docker-container.mdx", "snapshot": "docker-container.mdx"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "Build and test software", "claim": "Bazel builds and tests software projects.", "slots": ["task"]},
+        {"source": "docker-container.mdx", "needle": "git clone --depth 1 --branch 20220623.1", "claim": "The container tutorial pins and clones an Abseil source tree.", "slots": ["inputs", "steps", "side_effects", "retry"]},
+        {"source": "docker-container.mdx", "needle": "mkdir -p /tmp/build_output/", "claim": "The tutorial creates a persistent host build cache directory.", "slots": ["steps", "side_effects"]},
+        {"source": "docker-container.mdx", "needle": "gcr.io/bazel-public/bazel:latest", "claim": "The documented build runs the latest Bazel container against the mounted source.", "slots": ["prerequisites", "steps", "recovery"]},
+        {"source": "docker-container.mdx", "needle": "Build results are cached", "claim": "Build results remain in the host cache and can be reused.", "slots": ["success", "idempotency", "termination"]}
+      ],
+      "guide": {
+        "goal": "Build the pinned Abseil example with the documented Bazel container and retain its host-side build cache.",
+        "prerequisites": ["Git and Docker are installed.", "The user can run Docker.", "The absolute host path /src/workspace is available."],
+        "inputs": ["Abseil tag: 20220623.1.", "Source path: /src/workspace.", "Cache path: /tmp/build_output.", "Build target: //absl/... ."],
+        "steps": [
+          {"action": "Clone the documented Abseil revision.", "command": "git clone --depth 1 --branch 20220623.1 https://github.com/abseil/abseil-cpp.git /src/workspace", "success": "The pinned source exists at /src/workspace."},
+          {"action": "Create the reusable output cache.", "command": "mkdir -p /tmp/build_output/", "success": "The cache directory exists."},
+          {"action": "Run the documented container build.", "command": "docker run -e USER=\"$(id -u)\" -u=\"$(id -u)\" -v /src/workspace:/src/workspace -v /tmp/build_output:/tmp/build_output -w /src/workspace gcr.io/bazel-public/bazel:latest --output_user_root=/tmp/build_output build //absl/...", "success": "Bazel exits successfully and the build results are retained in /tmp/build_output."}
+        ],
+        "validation": "The Docker command exits with code 0 and /tmp/build_output contains the reusable build results.",
+        "failures": ["If cloning reports an existing destination, remove or rename /src/workspace before retrying.", "If Docker cannot mount either path, correct host permissions before rerunning the container."],
+        "boundaries": ["The clone writes /src/workspace and the build writes /tmp/build_output.", "The container tag latest is mutable and is not fixed by the repository commit.", "The documented docker run omits --rm, so remove the stopped container separately when cleanup is required.", "The cache is intentionally reusable across retries."],
+        "termination": "Stop after the Bazel build exits successfully; do not infer that other Bazel toolchains were tested."
+      }
+    },
+    {
+      "id": "meson",
+      "name": "Meson",
+      "category": "build-tool",
+      "repo": "mesonbuild/meson",
+      "commit": "245448ad8f9ef363f4d8314d2cd40930ebb89880",
+      "license": "Apache-2.0",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "docs/markdown/Tutorial.md", "snapshot": "Tutorial.md"},
+        {"path": "COPYING", "snapshot": "COPYING"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "Python](https://python.org) (version 3.10 or newer)", "claim": "Meson requires Python 3.10 or later and Ninja 1.8.2 or later.", "slots": ["prerequisites", "recovery"]},
+        {"source": "README.md", "needle": "python3 -m pip install meson", "claim": "Meson can be installed from PyPI with Python pip.", "slots": ["steps", "side_effects"]},
+        {"source": "Tutorial.md", "needle": "printf(\"Hello there.\\n\")", "claim": "The tutorial defines a concrete C hello program and Meson build file.", "slots": ["task", "inputs", "steps", "side_effects"]},
+        {"source": "Tutorial.md", "needle": "meson setup builddir", "claim": "The tutorial configures a separate build directory.", "slots": ["steps", "idempotency", "retry"]},
+        {"source": "Tutorial.md", "needle": "meson compile", "claim": "The tutorial compiles the configured project and reruns safely after build definition changes.", "slots": ["steps", "retry"]},
+        {"source": "Tutorial.md", "needle": "Hello there.", "claim": "Running the built demo prints Hello there.", "slots": ["success", "termination"]}
+      ],
+      "guide": {
+        "goal": "Create, compile, and run the tutorial C program with Meson.",
+        "prerequisites": ["Python 3.10 or later, Ninja 1.8.2 or later, pip, and a C compiler are installed."],
+        "inputs": ["Source directory: meson-demo.", "Build directory: meson-demo/builddir.", "Executable name: demo."],
+        "steps": [
+          {"action": "Install Meson.", "command": "python3 -m pip install meson", "success": "pip exits successfully and meson is available."},
+          {"action": "Create main.c and meson.build with the exact tutorial contents.", "command": "mkdir meson-demo\ncd meson-demo\nprintf '#include <stdio.h>\\nint main(void) { printf(\"Hello there.\\\\n\"); return 0; }\\n' > main.c\nprintf \"project('tutorial', 'c')\\nexecutable('demo', 'main.c')\\n\" > meson.build", "success": "Both source files exist in meson-demo."},
+          {"action": "Configure and compile the project.", "command": "meson setup builddir\ncd builddir\nmeson compile", "success": "Meson reports a successful build of demo."},
+          {"action": "Run the executable.", "command": "./demo", "success": "The program prints Hello there."}
+        ],
+        "validation": "The demo executable exits with code 0 after printing Hello there.",
+        "failures": ["If setup rejects the environment, verify the documented Python and Ninja minimum versions.", "If setup leaves a partial builddir, remove builddir before retrying setup."],
+        "boundaries": ["pip changes the selected Python environment.", "The commands create meson-demo and generated build files.", "Run setup once for a new builddir; use meson compile for later rebuilds.", "Retries should begin only after the failed compiler process exits."],
+        "termination": "Stop after ./demo prints Hello there."
+      }
+    },
+    {
+      "id": "uv",
+      "name": "uv",
+      "category": "package-manager",
+      "repo": "astral-sh/uv",
+      "commit": "3db665232544183edcb80dd7077b8051b365e236",
+      "license": "Apache-2.0 OR MIT",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE-APACHE", "snapshot": "LICENSE-APACHE"},
+        {"path": "LICENSE-MIT", "snapshot": "LICENSE-MIT"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "pip install uv", "claim": "uv can be installed from PyPI with pip.", "slots": ["prerequisites", "steps", "side_effects", "recovery"]},
+        {"source": "README.md", "needle": "uv init example", "claim": "The documented project flow initializes an example project.", "slots": ["task", "inputs", "steps", "side_effects", "idempotency"]},
+        {"source": "README.md", "needle": "uv add ruff", "claim": "The flow adds Ruff and creates the project environment.", "slots": ["steps", "retry"]},
+        {"source": "README.md", "needle": "uv run ruff check", "claim": "The documented check prints All checks passed.", "slots": ["steps", "success", "termination"]},
+        {"source": "README.md", "needle": "global cache", "claim": "uv uses a global cache for dependency deduplication.", "slots": ["side_effects"]}
+      ],
+      "guide": {
+        "goal": "Create the documented uv example project, add Ruff, and obtain a passing check.",
+        "prerequisites": ["Python and pip are installed.", "Network access to PyPI is available."],
+        "inputs": ["Parent directory: a location where example does not exist.", "Project name: example.", "Dependency and tool: ruff."],
+        "steps": [
+          {"action": "Install uv.", "command": "pip install uv", "success": "pip exits successfully and uv is available."},
+          {"action": "Initialize the example project.", "command": "uv init example\ncd example", "success": "uv reports Initialized project example."},
+          {"action": "Add Ruff and run its check.", "command": "uv add ruff\nuv run ruff check", "success": "uv prints All checks passed!"}
+        ],
+        "validation": "The final command exits successfully and prints All checks passed!.",
+        "failures": ["If uv is not found, confirm the pip script directory is on PATH.", "If dependency resolution fails, restore network access and rerun uv add ruff."],
+        "boundaries": ["pip changes the selected Python environment.", "uv init writes the example project; uv add creates .venv and updates project metadata.", "uv uses a global dependency cache.", "Do not initialize over an existing example directory; remove a partial directory before retrying."],
+        "termination": "Stop after uv run ruff check prints All checks passed!."
+      }
+    },
+    {
+      "id": "openapi-generator",
+      "name": "OpenAPI Generator",
+      "category": "api-tool",
+      "repo": "OpenAPITools/openapi-generator",
+      "commit": "8932249d21f828e5947a5325fa7a4f8dbaeeecbe",
+      "license": "Apache-2.0",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "modules/openapi-generator/src/test/resources/3_0/petstore.yaml", "snapshot": "petstore.yaml"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "The OpenAPI Generator image acts as a standalone executable.", "claim": "The official CLI container can run without a host Java installation.", "slots": ["task", "prerequisites", "recovery"]},
+        {"source": "README.md", "needle": "docker run --rm -v \"${PWD}:/local\"", "claim": "The documented Docker invocation mounts the working directory and removes the container after generation.", "slots": ["inputs", "steps", "side_effects", "idempotency", "retry"]},
+        {"source": "petstore.yaml", "needle": "title: OpenAPI Petstore", "claim": "The pinned repository contains a concrete OpenAPI Petstore input.", "slots": ["inputs"]},
+        {"source": "README.md", "needle": "located under `./out/go`", "claim": "The generated Go code is written under ./out/go.", "slots": ["success", "termination"]}
+      ],
+      "guide": {
+        "goal": "Generate a Go client under out/go from the pinned repository Petstore specification by using the official CLI container.",
+        "prerequisites": ["Docker is installed and the user can run containers.", "The OpenAPI Generator repository is checked out at the benchmark commit.", "Network access to pull the CLI image is available."],
+        "inputs": ["Working directory: pinned repository root.", "Specification: modules/openapi-generator/src/test/resources/3_0/petstore.yaml.", "Generator: go.", "Output: out/go."],
+        "steps": [
+          {"action": "Run the CLI container with the repository mounted at /local.", "command": "docker run --rm -v \"${PWD}:/local\" openapitools/openapi-generator-cli generate -i /local/modules/openapi-generator/src/test/resources/3_0/petstore.yaml -g go -o /local/out/go", "success": "The generator exits successfully and writes generated code under ./out/go."}
+        ],
+        "validation": "Confirm that out/go exists and contains generated Go client files.",
+        "failures": ["If Docker cannot mount the repository, correct host sharing or permissions and retry.", "If out/go contains a partial generation, remove it before retrying."],
+        "boundaries": ["The command pulls a mutable container tag when it is absent locally.", "Generation writes or replaces files under out/go.", "The container is removed by --rm after it exits.", "Use an empty output directory for deterministic retries."],
+        "termination": "Stop after generated Go files are present under out/go."
+      }
+    },
+    {
+      "id": "bruno",
+      "name": "Bruno",
+      "category": "api-tool",
+      "repo": "usebruno/bruno",
+      "commit": "97864e76d5ed24faa68fef7edb4fef3458184ded",
+      "license": "MIT",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "readme.md", "snapshot": "readme.md"},
+        {"path": "packages/bruno-cli/readme.md", "snapshot": "cli-readme.md"},
+        {"path": "tests/import/test-data/sample-openapi.yaml", "snapshot": "sample-openapi.yaml"},
+        {"path": "license.md", "snapshot": "license.md"}
+      ],
+      "supported": [
+        {"source": "cli-readme.md", "needle": "npm install -g @usebruno/cli", "claim": "The Bruno CLI is installed globally from npm.", "slots": ["prerequisites", "steps", "side_effects", "recovery"]},
+        {"source": "sample-openapi.yaml", "needle": "title: Sample API", "claim": "The repository includes a concrete Sample API OpenAPI document.", "slots": ["task", "inputs"]},
+        {"source": "cli-readme.md", "needle": "bru import openapi --source api.yml", "claim": "The CLI imports a local OpenAPI file into a named collection directory.", "slots": ["steps", "side_effects", "idempotency", "retry"]},
+        {"source": "cli-readme.md", "needle": "This creates a Bruno collection directory", "claim": "A successful import creates a Bruno collection directory.", "slots": ["success", "termination"]}
+      ],
+      "guide": {
+        "goal": "Install Bruno CLI and import the repository's Sample API specification into a local Bruno collection without sending API requests.",
+        "prerequisites": ["Node.js and npm are installed.", "Network access to the npm registry is available.", "The Bruno repository is checked out at the benchmark commit."],
+        "inputs": ["OpenAPI source: tests/import/test-data/sample-openapi.yaml.", "Output directory: bruno-sample.", "Collection name: Sample API."],
+        "steps": [
+          {"action": "Install the Bruno CLI.", "command": "npm install -g @usebruno/cli", "success": "npm exits successfully and bru is available."},
+          {"action": "Import the pinned sample specification.", "command": "bru import openapi --source tests/import/test-data/sample-openapi.yaml --output bruno-sample --collection-name \"Sample API\"", "success": "The CLI creates the bruno-sample collection directory."}
+        ],
+        "validation": "Confirm that bruno-sample exists and contains the imported collection.",
+        "failures": ["If bru is not found, verify that npm's global binary directory is on PATH.", "If import leaves partial output, remove bruno-sample before retrying."],
+        "boundaries": ["Global npm installation changes host package state.", "Import writes a new collection directory.", "The npm package version is mutable because no version is pinned in the source command.", "No request is sent to the server URL contained in the sample specification."],
+        "termination": "Stop after the bruno-sample collection directory is created."
+      }
+    },
+    {
+      "id": "httpie",
+      "name": "HTTPie CLI",
+      "category": "api-tool",
+      "repo": "httpie/cli",
+      "commit": "5b604c37c6c67e18e7c3e9aee6c88a8c22b98345",
+      "license": "BSD-3-Clause",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "docs/installation/README.md", "snapshot": "installation-README.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "command-line HTTP client", "claim": "HTTPie CLI sends and formats HTTP requests.", "slots": ["task"]},
+        {"source": "README.md", "needle": "https httpie.io/hello", "claim": "The README provides a concrete HTTPS hello request.", "slots": ["inputs", "steps", "success", "termination"]},
+        {"source": "installation-README.md", "needle": "For HTTPie installation instructions", "claim": "The repository installation index delegates installation instructions to an external page.", "slots": ["recovery"]}
+      ],
+      "missing": [
+        "The authorized repository files provide no concrete installation command or supported runtime prerequisites.",
+        "Package side effects, installation retry boundaries, and command availability checks are not documented in the pinned sources."
+      ]
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright",
+      "category": "testing-tool",
+      "repo": "microsoft/playwright",
+      "commit": "85b947350fd16ee50e73b8d765dec378cc619982",
+      "license": "Apache-2.0",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "README.md", "needle": "npm init playwright@latest", "claim": "The Playwright initializer creates an end-to-end test project.", "slots": ["task", "prerequisites", "inputs", "steps", "recovery", "side_effects", "idempotency", "retry"]},
+        {"source": "README.md", "needle": "test('has title'", "claim": "The README supplies a concrete title assertion against playwright.dev.", "slots": ["inputs", "steps"]},
+        {"source": "README.md", "needle": "npx playwright test", "claim": "The generated tests run with npx playwright test.", "slots": ["steps"]},
+        {"source": "README.md", "needle": "headless mode by default", "claim": "Tests run headlessly with a fresh browser context.", "slots": ["success", "termination"]}
+      ],
+      "guide": {
+        "goal": "Create a Playwright Test project and run the generated end-to-end tests headlessly.",
+        "prerequisites": ["Node.js and npm are installed.", "Network access is available for npm, browser installation, and the generated web target."],
+        "inputs": ["Working directory: a new empty directory.", "Initializer choices: accept the documented defaults.", "Test target: the site configured by the generated example."],
+        "steps": [
+          {"action": "In the empty directory, initialize Playwright Test.", "command": "npm init playwright@latest", "success": "The initializer creates the test project and installs its selected browsers."},
+          {"action": "Run the generated tests.", "command": "npx playwright test", "success": "The test command completes with passing generated tests."}
+        ],
+        "validation": "Confirm that npx playwright test exits successfully with the generated tests passing.",
+        "failures": ["If initialization is incomplete, remove the generated files or use a new empty directory before retrying.", "If browser installation or navigation fails, restore network access before rerunning."],
+        "boundaries": ["Initialization writes project files, npm dependencies, and browser binaries.", "The @latest selector is mutable and is not fixed by the repository commit.", "Test runs create isolated browser contexts and may create test artifacts.", "Do not run a second initializer concurrently in the same directory."],
+        "termination": "Stop after the generated test suite reports success."
+      }
+    },
+    {
+      "id": "vitest",
+      "name": "Vitest",
+      "category": "testing-tool",
+      "repo": "vitest-dev/vitest",
+      "commit": "a0a939653bc8441848579bb6ac18706372242cd6",
+      "license": "MIT",
+      "expected_outcome": "release_ready",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "docs/guide/index.md", "snapshot": "getting-started.md"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "getting-started.md", "needle": "Node >=v22.12.0", "claim": "Vitest requires Node 22.12 or later and Vite 6.4 or later.", "slots": ["prerequisites", "recovery"]},
+        {"source": "getting-started.md", "needle": "npm install -D vitest", "claim": "The npm setup installs Vitest as a development dependency.", "slots": ["steps", "side_effects", "retry"]},
+        {"source": "getting-started.md", "needle": "sum.test.js", "claim": "The guide defines concrete sum.js and sum.test.js inputs.", "slots": ["task", "inputs", "steps", "idempotency"]},
+        {"source": "getting-started.md", "needle": "npm run test", "claim": "The documented test script runs the sample.", "slots": ["steps"]},
+        {"source": "getting-started.md", "needle": "Test Files  1 passed (1)", "claim": "The guide defines the observable one-file, one-test passing output.", "slots": ["success", "termination"]}
+      ],
+      "guide": {
+        "goal": "Install Vitest in a small npm project and run the documented sum test once.",
+        "prerequisites": ["Node.js 22.12 or later and npm are installed.", "Vite 6.4 or later is available as required by Vitest.", "Network access to npm is available."],
+        "inputs": ["Project directory: vitest-demo.", "Source files: sum.js and sum.test.js with the documented example.", "Package script: test invokes vitest run."],
+        "steps": [
+          {"action": "Create the npm project and install Vitest.", "command": "mkdir vitest-demo\ncd vitest-demo\nnpm init -y\nnpm install -D vitest", "success": "package.json and node_modules are created."},
+          {"action": "Create sum.js and sum.test.js with the exact code from the pinned guide, and set scripts.test to vitest run.", "success": "The two source files and test script are present."},
+          {"action": "Run the test once.", "command": "npm run test", "success": "Vitest reports one test file and one test passed."}
+        ],
+        "validation": "The command exits successfully and reports Test Files 1 passed and Tests 1 passed.",
+        "failures": ["If Vitest rejects the runtime, upgrade Node.js to at least 22.12.", "If dependency installation fails, restore npm access and rerun npm install."],
+        "boundaries": ["npm init and npm install write package metadata, a lockfile, and node_modules.", "Vitest integrations may write .vitest artifacts.", "Reuse the existing project for test retries; do not recreate it concurrently.", "vitest run avoids the long-running default watch mode."],
+        "termination": "Stop after the single test run reports one passing file and one passing test."
+      }
+    },
+    {
+      "id": "locust",
+      "name": "Locust",
+      "category": "testing-tool",
+      "repo": "locustio/locust",
+      "commit": "15bc3c900d354495cfde3a45e871228ea85f10fd",
+      "license": "MIT",
+      "expected_outcome": "evidence_blocked",
+      "sources": [
+        {"path": "README.md", "snapshot": "README.md"},
+        {"path": "docs/installation.rst", "snapshot": "installation.rst"},
+        {"path": "docs/quickstart.rst", "snapshot": "quickstart.rst"},
+        {"path": "LICENSE", "snapshot": "LICENSE"}
+      ],
+      "supported": [
+        {"source": "installation.rst", "needle": "pip install locust", "claim": "Locust is installed with pip and verified with locust -V.", "slots": ["prerequisites", "steps", "side_effects", "recovery"]},
+        {"source": "quickstart.rst", "needle": "class HelloWorldUser", "claim": "The quickstart defines a concrete Locust user class.", "slots": ["task", "steps"]},
+        {"source": "quickstart.rst", "needle": "Change ``/hello`` and ``/world``", "claim": "The quickstart requires the reader to replace placeholder paths with paths from an actual target service.", "slots": ["inputs"]},
+        {"source": "quickstart.rst", "needle": "Starting web interface at http://0.0.0.0:8089", "claim": "Locust reports its local web interface on port 8089.", "slots": ["success", "termination"]}
+      ],
+      "missing": [
+        "The authorized sources do not provide a concrete local target service implementing /hello and /world.",
+        "Without a fixed target, request success, target side effects, safe load, cleanup, and retry behavior cannot be established."
+      ]
+    }
+  ]
+}
